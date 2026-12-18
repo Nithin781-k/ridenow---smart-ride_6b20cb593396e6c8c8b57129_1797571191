@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RideFlow — Software Requirements Specification (SRS v1.0)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-border: #fde68a;
+      --plan-bg: #eef2ff;
+      --plan-ink: #3730a3;
+      --plan-border: #c7d2fe;
+      --sidebar-w: 295px;
+      --radius: 8px;
+      --mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-size: 15px;
+    }
+
+    code, pre { font-family: var(--mono); }
+    code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #0f172a;
+    }
+
+    /* Mobile top bar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+    }
+    .mobile-topbar button {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #1e293b;
+      z-index: 50;
+    }
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .sidebar-brand {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .sidebar-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .sidebar-controls {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1e293b;
+      background: #0b1220;
+    }
+    .search-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: #60a5fa; }
+    .search-box button {
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .search-meta {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      min-height: 16px;
+    }
+    .toc-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+    .toc-nav a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 2px;
+      border-left: 3px solid transparent;
+    }
+    .toc-nav a:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+    .toc-nav a.active {
+      background: #1e3a8a;
+      color: #fff;
+      border-left-color: #60a5fa;
+      font-weight: 600;
+    }
+    .toc-nav a.toc-sub {
+      padding-left: 22px;
+      font-size: 12.2px;
+      color: #94a3b8;
+    }
+    .sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-print {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #2563eb;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #2563eb; }
+
+    /* Main content */
+    .main {
+      margin-left: var(--sidebar-w);
+      padding: 30px 42px 64px;
+      max-width: 1060px;
+    }
+
+    .doc-cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .doc-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    h1.doc-title {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .doc-subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .metric-val { font-size: 20px; font-weight: 700; color: var(--ink); }
+    .metric-lbl { font-size: 12px; color: var(--muted); }
+
+    section.srs-section {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    section.srs-section.is-hidden,
+    .fr-card.is-hidden { display: none !important; }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-border);
+      font-size: 21px;
+      color: #0f172a;
+      scroll-margin-top: 18px;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16.5px;
+      color: #1e293b;
+      scroll-margin-top: 18px;
+    }
+    h4 {
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+    p { margin: 0 0 11px; }
+    ul, ol { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: #0f172a;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+    .badge-plan { background: var(--plan-bg); color: var(--plan-ink); border-color: var(--plan-border); }
+
+    /* Filter bar for FRs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0 18px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+    .filter-bar span { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .filter-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* FR Card */
+    .fr-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 13px 16px;
+      margin-bottom: 13px;
+      background: #fcfdff;
+    }
+    .fr-card[data-status="planned"] { border-left-color: #6366f1; background: #fafbff; }
+    .fr-card[data-status="partial"] { border-left-color: #d97706; background: #fffdf7; }
+    .fr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .fr-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .fr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 16px;
+      font-size: 13.3px;
+    }
+    .fr-grid div strong { color: #334155; }
+    .fr-full { grid-column: 1 / -1; }
+
+    /* Callouts */
+    .callout {
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .callout-warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: #78350f;
+    }
+
+    /* Diagram cards */
+    figure.diagram-card {
+      margin: 16px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+    }
+    figure.diagram-card.proposed {
+      border-style: dashed;
+      border-color: #818cf8;
+      background: #fafbff;
+    }
+    figcaption {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    figure.diagram-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+      z-index: 30;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        padding: 18px 16px 56px;
+      }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fr-grid { grid-template-columns: 1fr; }
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 13mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 9.8pt;
+        line-height: 1.48;
+      }
+      .sidebar, .mobile-topbar, .no-print, .filter-bar, .back-top {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .doc-cover {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        page-break-after: always;
+      }
+      section.srs-section {
+        border: none;
+        box-shadow: none;
+        padding: 4px 0 12px;
+        margin-bottom: 14px;
+      }
+      .table-wrap {
+        overflow: visible !important;
+        border-color: #94a3b8;
+      }
+      h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+      .fr-card, figure.diagram-card, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .fr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      a { color: #0f172a; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar no-print">
+    <div><strong>RideFlow SRS v1.0</strong></div>
+    <button type="button" id="menuToggleBtn" aria-label="Toggle Menu">Menu / Search</button>
+  </div>
+
+  <aside class="sidebar no-print" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">RideFlow SRS v1.0</div>
+      <div class="sidebar-sub">IEEE Std 830 / 29148 Specification</div>
+    </div>
+    <div class="sidebar-controls">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search FRs, APIs, models..." aria-label="Search SRS" />
+        <button type="button" id="clearSearchBtn">Clear</button>
+      </div>
+      <div class="search-meta" id="searchMeta">34 Functional Requirements indexed</div>
+    </div>
+    <nav class="toc-nav" id="tocNav">
+      <a href="#doc-control" class="active">Document Control</a>
+      <a href="#sec-1">1. Introduction</a>
+      <a href="#sec-2">2. Overall Description</a>
+      <a href="#sec-3">3. Functional Requirements</a>
+      <a href="#sec-3-1" class="toc-sub">3.1 Rider (Local + Bus/Pay)</a>
+      <a href="#sec-3-2" class="toc-sub">3.2 Driver Workflow</a>
+      <a href="#sec-3-3" class="toc-sub">3.3 Bus Operator</a>
+      <a href="#sec-3-5" class="toc-sub">3.5 Administrator</a>
+      <a href="#sec-4">4. External Interfaces</a>
+      <a href="#sec-5">5. Non-Functional Requirements</a>
+      <a href="#sec-6">6. System Architecture</a>
+      <a href="#sec-7">7. Database Requirements</a>
+      <a href="#sec-8">8. API Specification</a>
+      <a href="#sec-9">9. Business Rules</a>
+      <a href="#sec-10">10. Testing Requirements</a>
+      <a href="#sec-11">11. Future Scope</a>
+      <a href="#sec-12">12. Appendices &amp; Glossary</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <!-- COVER & DOCUMENT CONTROL -->
+    <header class="doc-cover" id="doc-control">
+      <div class="doc-kicker">Software Requirements Specification (IEEE Std 830 / ISO/IEC/IEEE 29148 Style)</div>
+      <h1 class="doc-title">RideFlow — Unified Local Ride Booking &amp; Bus Ticket Reservation Platform</h1>
+      <p class="doc-subtitle">Authoritative specification based on direct inspection of <code>E:\RIDEFLOW</code> source code, lockfiles, Mongoose schemas, Express routes, React SPA views, and verified test evidence.</p>
+
+      <div class="summary-strip">
+        <div class="metric-box"><div class="metric-val">34</div><div class="metric-lbl">Functional Requirements (FR-001–FR-034)</div></div>
+        <div class="metric-box"><div class="metric-val">18 / 9</div><div class="metric-lbl">Implemented / Planned API Endpoints</div></div>
+        <div class="metric-box"><div class="metric-val">10</div><div class="metric-lbl">Mongoose Models Defined</div></div>
+        <div class="metric-box"><div class="metric-val">4</div><div class="metric-lbl">User Roles (Rider, Driver, Operator, Admin)</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Attribute</th><th>Verified Specification Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Project Name</strong></td><td>RideFlow (MERN Stack: MongoDB Atlas, Express 5, React 19, Node.js)</td></tr>
+            <tr><td><strong>Version &amp; Date</strong></td><td>Version 1.0 — 2026-12-15</td></tr>
+            <tr><td><strong>Repository Location</strong></td><td><code>E:\RIDEFLOW</code> (Client: <code>Client/</code>, Server: <code>Server/</code>, Docs: <code>docs/</code>)</td></tr>
+            <tr><td><strong>Git Baseline Inspected</strong></td><td>Branch <code>main</code> at commit <code>c375d2f</code> + uncommitted Phase 6.2 &amp; driver-approval transaction fixes</td></tr>
+            <tr><td><strong>Implementation Coverage</strong></td><td><strong>18 Implemented</strong> FRs (Auth, Rider Ride Booking, Driver Onboarding/Lifecycle, Admin Driver Queue/Approval), <strong>1 Partially Implemented</strong> (FR-017 Driver History/Earnings), <strong>15 Planned</strong> (Bus Operator, Bus Reservation, Simulated Payments, Extended Admin)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Version History</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Date</th><th>Summary of Changes</th></tr></thead>
+          <tbody>
+            <tr><td>0.1</td><td>2026-12-14</td><td>Initial Phase 3 System Architecture &amp; Database Design (<code>docs/ARCHITECTURE.md</code>)</td></tr>
+            <tr><td>1.0</td><td>2026-12-15</td><td>Complete IEEE-style SRS reflecting verified code through Phase 6.2 and planned Phase 7+ modules</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="srs-section" id="sec-1">
+      <h2>1. Introduction</h2>
+      <h3>1.1 Purpose</h3>
+      <p>This Software Requirements Specification (SRS) defines the functional, non-functional, architectural, database, API, and testing requirements for <strong>RideFlow</strong>. It provides an accurate academic and engineering reference that strictly distinguishes features verified in source code from features planned for upcoming development phases.</p>
+
+      <h3>1.2 Scope</h3>
+      <p>RideFlow unifies two transportation services inside a single role-based React Single-Page Application backed by a REST API and MongoDB Atlas:</p>
+      <ol>
+        <li><strong>Local Ride Booking</strong> <span class="badge badge-ok">Implemented (Core Workflow)</span>: On-demand bike, auto, and cab booking with backend Haversine fare calculation, driver licence/vehicle onboarding, administrator verification, atomic ride acceptance, and lifecycle management.</li>
+        <li><strong>Bus Ticket Reservation</strong> <span class="badge badge-plan">Schemas Defined; APIs &amp; UI Planned</span>: Multi-operator bus fleet, route, and schedule management, interactive seat layout reservation, 5-minute temporary seat holds, and simulated online/cash checkout.</li>
+      </ol>
+
+      <h3>1.3 Definitions, Acronyms, and Abbreviations</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td><strong>API / REST</strong></td><td>Application Programming Interface / Representational State Transfer over HTTP/JSON</td></tr>
+            <tr><td><strong>CORS / CSRF</strong></td><td>Cross-Origin Resource Sharing / Cross-Site Request Forgery (double-submit cookie + header protection)</td></tr>
+            <tr><td><strong>FR / NFR</strong></td><td>Functional Requirement / Non-Functional Requirement</td></tr>
+            <tr><td><strong>IDOR</strong></td><td>Insecure Direct Object Reference</td></tr>
+            <tr><td><strong>INR</strong></td><td>Indian Rupee (configured default platform currency)</td></tr>
+            <tr><td><strong>JWT</strong></td><td>JSON Web Token stored exclusively in an <code>httpOnly</code> cookie (<code>rideflow_token</code>)</td></tr>
+            <tr><td><strong>MERN</strong></td><td>MongoDB, Express.js, React, Node.js</td></tr>
+            <tr><td><strong>RBAC</strong></td><td>Role-Based Access Control (<code>rider</code>, <code>driver</code>, <code>bus_operator</code>, <code>admin</code>)</td></tr>
+            <tr><td><strong>TTL</strong></td><td>Time To Live (configured 5-minute bus seat reservation hold duration)</td></tr>
+            <tr><td><strong>XOR</strong></td><td>Exclusive OR — <code>Payment</code> links to either <code>rideId</code> or <code>busBookingId</code>, never both</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.4 References</h3>
+      <ul>
+        <li><code>E:\RIDEFLOW\docs\ARCHITECTURE.md</code> — Approved Phase 3 System Architecture and Database Design</li>
+        <li><code>E:\RIDEFLOW\Client\package.json</code> &amp; <code>package-lock.json</code>; <code>E:\RIDEFLOW\Server\package.json</code> &amp; <code>package-lock.json</code></li>
+        <li><code>E:\RIDEFLOW\Server\models\*.js</code>, <code>routes\*.js</code>, <code>controllers\*.js</code>, <code>services\*.js</code>, <code>middleware\*.js</code>, <code>utils\*.js</code></li>
+        <li><code>E:\RIDEFLOW\Client\src\**</code> — React SPA source code</li>
+      </ul>
+
+      <h3>1.5 Document Overview</h3>
+      <p>Section 2 outlines product perspective, user roles, operating environment, constraints, and assumptions. Section 3 details <code>FR-001</code> through <code>FR-034</code>. Sections 4–5 define interfaces and non-functional requirements. Sections 6–8 document architecture diagrams, all 10 Mongoose schemas, and existing vs. proposed API endpoints. Sections 9–12 establish business rules, recorded vs. pending tests, future scope, constants, and glossary.</p>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="srs-section" id="sec-2">
+      <h2>2. Overall Description</h2>
+      <h3>2.1 Product Perspective</h3>
+      <p>RideFlow is a decoupled client–server web platform inside <code>E:\RIDEFLOW</code> consisting of a <code>Client/</code> React + Vite SPA (communicating with <code>VITE_API_URL=http://localhost:5000/api</code>) and a <code>Server/</code> Node.js + Express 5 REST API connected to MongoDB Atlas via Mongoose 9 ODM.</p>
+
+      <h3>2.2 Product Functions</h3>
+      <ul>
+        <li><strong>Authentication &amp; Session Security</strong> <span class="badge badge-ok">Implemented</span>: Rider registration, active-user login, <code>httpOnly</code> JWT cookie persistence, logout, double-submit CSRF validation.</li>
+        <li><strong>Local Ride Booking &amp; Driver Lifecycle</strong> <span class="badge badge-ok">Implemented</span>: Backend INR Haversine estimation, ride request creation, Rider ride history, Driver onboarding &amp; admin transaction verification, atomic driver claiming, full status lifecycle.</li>
+        <li><strong>Bus Fleet, Scheduling, Ticketing &amp; Payments</strong> <span class="badge badge-plan">Planned (Models Ready)</span>: Operator verification, fleet/route/schedule management, 5-minute seat holds, simulated online/cash payments.</li>
+      </ul>
+
+      <h3>2.3 User Classes and Characteristics</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role Identifier</th><th>Public Sign-Up?</th><th>Primary Capabilities</th><th>Current System Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>rider</code></td><td>Yes</td><td>Book local rides, track ride status, apply to become a driver; future bus search/booking</td><td><span class="badge badge-ok">Active</span></td></tr>
+            <tr><td><code>driver</code></td><td>No (Admin promotion)</td><td>Toggle availability, inspect open rides matching vehicle, accept &amp; complete rides</td><td><span class="badge badge-ok">Active (API/UI built)</span></td></tr>
+            <tr><td><code>bus_operator</code></td><td>No</td><td>Register operator profile, manage buses, seat layouts, routes, and schedules</td><td><span class="badge badge-plan">Placeholder UI Only</span></td></tr>
+            <tr><td><code>admin</code></td><td>No</td><td>Review/verify driver applications; future operator/user/booking/payment moderation</td><td><span class="badge badge-ok">Driver Queue Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.4 Operating Environment (Verified from Lockfiles)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Verified Packages &amp; Versions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Client SPA (<code>Client/</code>)</strong></td><td><code>react</code> <code>19.3.1</code>, <code>react-dom</code> <code>19.3.1</code>, <code>react-router-dom</code> <code>7.18.7</code>, <code>vite</code> <code>8.4.3</code>, <code>eslint</code> <code>10.17.0</code></td></tr>
+            <tr><td><strong>Backend API (<code>Server/</code>)</strong></td><td><code>express</code> <code>5.3.0</code>, <code>mongoose</code> <code>9.13.4</code>, <code>bcryptjs</code> <code>3.0.3</code>, <code>jsonwebtoken</code> <code>9.0.3</code>, <code>cookie-parser</code> <code>1.4.7</code>, <code>zod</code> <code>4.6.7</code>, <code>cors</code> <code>2.8.6</code>, <code>dotenv</code> <code>18.0.10</code>, <code>nodemon</code> <code>3.1.14</code></td></tr>
+            <tr><td><strong>Database &amp; Tooling</strong></td><td>MongoDB Atlas (replica-set transactions supported); Windows 10/11 development host</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2.5 Design and Implementation Constraints</h3>
+      <ul>
+        <li>Currency fixed to <code>INR</code>; <code>SEAT_HOLD_MINUTES</code> fixed to <code>5</code> in <code>Server/config/constants.js</code>.</li>
+        <li>No paid Maps/Geocoding API or Socket.IO is integrated; coordinates are user-supplied and UI updates rely on manual refresh/polling.</li>
+        <li>Simulated online payment and cash records only; no live payment gateway (Razorpay/Stripe) exists.</li>
+        <li>Plain CSS only (no Tailwind CSS); local MongoDB SRV lookup includes dev DNS workaround (<code>dns.setServers(['8.8.8.8', '1.1.1.1'])</code> in <code>Server/config/db.js</code>).</li>
+      </ul>
+
+      <h3>2.6 Assumptions and Dependencies</h3>
+      <ul>
+        <li>MongoDB Atlas runs as a replica set supporting <code>session.withTransaction()</code>; internet connectivity is required for Atlas during development.</li>
+        <li>Frontend and backend run on distinct localhost ports in development (<code>5173</code> and <code>5000</code>), requiring explicit CORS credentials and CSRF bootstrap.</li>
+        <li><code>JWT_SECRET</code> and <code>MONGO_URI</code> are injected via environment variables with zero hardcoded fallbacks.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="srs-section" id="sec-3">
+      <h2>3. System Features and Functional Requirements</h2>
+      <p>Every functional requirement carries a unique identifier (<code>FR-001</code>–<code>FR-034</code>) and an honest implementation status reflecting actual codebase inspection and verified tests.</p>
+
+      <div class="filter-bar no-print">
+        <span>Filter by Status:</span>
+        <button type="button" class="filter-btn active" data-filter="all">All (34)</button>
+        <button type="button" class="filter-btn" data-filter="implemented">Implemented (18)</button>
+        <button type="button" class="filter-btn" data-filter="partial">Partially Implemented (1)</button>
+        <button type="button" class="filter-btn" data-filter="planned">Planned (15)</button>
+      </div>
+
+      <h3 id="sec-3-1">3.1 Rider Functional Requirements (Auth, Local Rides, Bus Search &amp; Payments)</h3>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-001: Rider Public Registration</span><span class="badge badge-ok">Implemented (Browser + Mocked HTTP Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Public / Rider</div><div><strong>Endpoint:</strong> <code>POST /api/auth/register</code></div>
+          <div><strong>Preconditions:</strong> Unauthenticated user with valid CSRF cookie + header.</div><div><strong>Input:</strong> <code>name</code>, <code>email</code>, <code>phone</code>, <code>password</code> (&ge;8), optional <code>role: 'rider'</code>.</div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Zod validates fields; rejects non-rider roles and duplicate email/phone (<code>409</code>); hashes password (10 bcrypt rounds); creates <code>User</code>; returns <code>201 Created</code> with safe <code>user</code> object and sets <code>rideflow_token</code> (<code>httpOnly</code>) + <code>csrf_token</code> cookies.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-002: User Login</span><span class="badge badge-ok">Implemented (Atlas + Rider Browser Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> All Active Roles</div><div><strong>Endpoint:</strong> <code>POST /api/auth/login</code></div>
+          <div><strong>Preconditions:</strong> Registered active account; valid CSRF token.</div><div><strong>Input:</strong> <code>email</code>, <code>password</code>.</div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Loads <code>+passwordHash</code>, calls <code>comparePassword()</code>; returns generic <code>401</code> on mismatch or <code>403</code> if <code>isActive === false</code>; sets <code>rideflow_token</code> + <code>csrf_token</code> cookies and returns <code>200</code> safe user.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-003: Session Persistence and Verification</span><span class="badge badge-ok">Implemented (Browser Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Authenticated User</div><div><strong>Endpoints:</strong> <code>GET /api/auth/csrf-token</code>, <code>GET /api/auth/me</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> On startup, <code>AuthContext</code> caches CSRF token in memory and validates session via <code>protect</code> middleware (verifies JWT signature &amp; <code>User.isActive</code>). Restores role state on page refresh or redirects to <code>/login</code> cleanly on <code>401</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-004: User Logout</span><span class="badge badge-ok">Implemented (Browser Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Authenticated User</div><div><strong>Endpoint:</strong> <code>POST /api/auth/logout</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Validates CSRF token, clears <code>rideflow_token</code> and <code>csrf_token</code> cookies, resets <code>AuthContext.user = null</code>, and redirects to <code>/login</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-005: Role-Based Access Control and Route Protection</span><span class="badge badge-ok">Implemented (Automated + Rider Browser Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> All Roles</div><div><strong>Scope:</strong> Backend <code>authorize(...)</code> + React <code>RoleRoute</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Frontend guards prevent unauthorized navigation; backend middleware enforces role boundaries with <code>401</code>/<code>403</code> before controller execution. (Note: <code>/operator</code> renders a placeholder screen.)</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-006: Rider Dashboard</span><span class="badge badge-ok">Implemented (Manually Verified in Browser)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Screen:</strong> <code>RiderDashboardPage.jsx</code> (<code>/rider</code>)</div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Displays verified rider profile, navigation link to Driver Application (<code>/driver/apply</code>), Book a Ride form, live fare estimate summary, and My Rides list.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-007: Pickup, Destination, and Vehicle Type Selection</span><span class="badge badge-ok">Implemented (Manually Verified in Browser)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Vehicle Types:</strong> <code>bike</code>, <code>auto</code>, <code>cab</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Captures pickup and dropoff addresses (3–200 chars), geographic latitude (<code>-90..90</code>), longitude (<code>-180..180</code>), and vehicle class with Zod validation.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-008: Backend Fare Estimation</span><span class="badge badge-ok">Implemented (Manually Verified in Browser)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Endpoint:</strong> <code>POST /api/rides/estimate</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Computes Haversine <code>distanceKm</code> and INR fare using <code>FARE_RATES</code> (<code>max(minimumFare, baseFare + distanceKm * perKmRate)</code>); returns breakdown without trusting frontend prices.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-009: Local Ride Booking Creation</span><span class="badge badge-ok">Implemented (Manually Verified in Browser)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Endpoint:</strong> <code>POST /api/rides</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Recomputes fare server-side, sets <code>riderId: req.user._id</code> (preventing spoofing), initializes <code>status: 'requested'</code>, saves to MongoDB <code>rides</code> collection, returns <code>201 Created</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-010: Rider Ride History and Status Tracking</span><span class="badge badge-ok">Implemented (Booked list verified; driver-updated E2E unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Endpoint:</strong> <code>GET /api/rides/my?page=1&amp;limit=10</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Queries strictly <code>{ riderId: req.user._id }</code> sorted newest first with pagination metadata, allowing riders to refresh and inspect driver-updated statuses.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-023: Public Bus Schedule Search</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Public / Rider</div><div><strong>Models Ready:</strong> <code>Route</code>, <code>Schedule</code>, <code>Bus</code></div>
+          <div class="fr-full"><strong>Planned Processing:</strong> Search active <code>Schedule</code> entries by <code>originCity</code>, <code>destinationCity</code>, and date, excluding expired seat holds dynamically via <code>getAvailableSeatsCount()</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-024: Interactive Bus Seat Selection and 5-Minute Temporary Hold</span><span class="badge badge-plan">Planned (Schemas &amp; Constants Exist)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Models Ready:</strong> <code>Schedule</code>, <code>BusBooking</code> (5 min TTL)</div>
+          <div class="fr-full"><strong>Planned Processing:</strong> Transactionally atomically append <code>held</code> seats (<code>expiresAt = now + 5m</code>) to <code>Schedule.reservedSeats</code> only if not <code>booked</code> or actively held, creating a <code>pending_payment</code> <code>BusBooking</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-025: Bus Ticket Confirmation, Cancellation, and History</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Model Ready:</strong> <code>BusBooking</code></div>
+          <div class="fr-full"><strong>Planned Processing:</strong> Confirm booking upon payment, inspect personal booking codes, or cancel before departure to release seats back to <code>Schedule</code> and mark refunds transactionally.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-026: Simulated Online Checkout and Cash Payment Processing</span><span class="badge badge-plan">Planned (Model &amp; XOR Hook Implemented)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider / Driver (cash confirm)</div><div><strong>Model Ready:</strong> <code>Payment</code></div>
+          <div class="fr-full"><strong>Planned Processing:</strong> Create <code>pending</code> payment records strictly XOR-linked to <code>rideId</code> or <code>busBookingId</code>; transition to <code>paid</code>/<code>failed</code>/<code>refunded</code> independently of booking status while guarding expired holds.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-027: Rider Payment History</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider</div><div><strong>Model Ready:</strong> <code>Payment</code></div>
+          <div class="fr-full"><strong>Planned Processing:</strong> Paginated read-only query filtered by <code>payerId: req.user._id</code> showing INR receipts and refund statuses.</div>
+        </div>
+      </div>
+
+      <h3 id="sec-3-2">3.2 Driver Functional Requirements (FR-011 – FR-017)</h3>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-011: Driver Application and Vehicle Registration</span><span class="badge badge-ok">Implemented (Atlas Tested; Browser Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Authenticated Rider</div><div><strong>Endpoint:</strong> <code>POST /api/driver/apply</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Inside a Mongoose transaction, verifies user role is <code>rider</code> and no duplicate profile exists; creates <code>DriverProfile</code> (<code>verificationStatus: 'pending'</code>, <code>isAvailable: false</code>) and <code>Vehicle</code>. Self-promotion blocked.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-012: Driver Application Status View</span><span class="badge badge-ok">Implemented (Mock Tested; Browser Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Rider / Driver</div><div><strong>Endpoint:</strong> <code>GET /api/driver/profile</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Returns applicant's <code>DriverProfile</code> (status &amp; rejection reason if any) and registered <code>Vehicle</code> records for display in <code>DriverApplicationPage</code> and <code>DriverDashboardPage</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-013: Driver Online/Offline Availability Toggle</span><span class="badge badge-warn">Implemented (Not Yet Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Driver</div><div><strong>Endpoint:</strong> <code>PATCH /api/driver/availability</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Enforces <code>requireVerifiedDriver</code> plus schema validation forbidding <code>isAvailable: true</code> when unverified; persists boolean toggle in <code>DriverProfile</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-014: View Available Ride Requests</span><span class="badge badge-ok">Implemented (Mock Tested; Browser Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Driver</div><div><strong>Endpoint:</strong> <code>GET /api/rides/available</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Requires <code>requireVerifiedDriver</code>; lists paginated <code>requested</code> rides matching driver's active vehicle type while projecting out rider email/phone for privacy.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-015: Atomic Ride Acceptance</span><span class="badge badge-ok">Implemented (Concurrency Mock Tested; Browser Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Driver</div><div><strong>Endpoint:</strong> <code>PATCH /api/rides/:id/accept</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Rejects drivers already holding an active ride; runs atomic <code>Ride.findOneAndUpdate({ _id, status: 'requested', driverId: null }, ...)</code> returning <code>200</code> to winner and <code>409 Conflict</code> to losing concurrent drivers.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-016: Driver Ride Status Lifecycle Updates</span><span class="badge badge-ok">Implemented (Mock Tested; Browser Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Assigned Verified Driver</div><div><strong>Endpoint:</strong> <code>PATCH /api/rides/:id/status</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Enforces strict transition order <code>accepted -&gt; arrived -&gt; in_progress -&gt; completed</code> (or <code>cancelled</code> prior to start), records lifecycle timestamps, sets <code>finalFare</code> and increments <code>DriverProfile.totalCompletedRides</code> on completion.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="partial">
+        <div class="fr-head"><span class="fr-title">FR-017: Driver Ride History and Earnings</span><span class="badge badge-warn">Partially Implemented</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Driver</div><div><strong>Endpoint:</strong> <code>GET /api/rides/driver/my</code></div>
+          <div class="fr-full"><strong>Status Split:</strong> <code>GET /api/rides/driver/my</code> ride history and active-ride retrieval is <strong>Implemented</strong> (awaiting browser/Atlas verification); dedicated INR earnings aggregation &amp; payment payout reporting is <strong>Planned</strong>.</div>
+        </div>
+      </div>
+
+      <h3 id="sec-3-3">3.3 Bus Operator Functional Requirements (FR-018 – FR-022)</h3>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-018: Bus Operator Registration and Business Verification</span><span class="badge badge-plan">Planned (Schema &amp; Middleware Ready)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Bus Operator</div><div><strong>Assets Existing:</strong> <code>BusOperator.js</code>, <code>requireVerifiedOperator</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Onboarding endpoint/UI to submit company &amp; licence metadata (<code>pending</code>) prior to admin approval.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-019: Bus Registration and Seat Layout Configuration</span><span class="badge badge-plan">Planned (Model Ready)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Bus Operator</div><div><strong>Model Existing:</strong> <code>Bus.js</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> CRUD for <code>busNumber</code>, <code>busType</code>, <code>totalSeats</code> (10–60), explicit <code>seatLayout</code> array, and amenities.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-020: Bus Route Creation and Management</span><span class="badge badge-plan">Planned (Model Ready)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Bus Operator</div><div><strong>Model Existing:</strong> <code>Route.js</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Define distinct <code>originCity</code>/<code>destinationCity</code> corridors, distance, duration, boarding points, and dropping points.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-021: Bus Schedule Management</span><span class="badge badge-plan">Planned (Model Ready)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Bus Operator</div><div><strong>Model Existing:</strong> <code>Schedule.js</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Publish, update, or cancel bus schedules linking verified operator's <code>Bus</code> and <code>Route</code> with <code>baseFare</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-022: Operator Booking Management and Seat Availability</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Verified Bus Operator</div><div><strong>Screen:</strong> Upgrade <code>/operator</code> placeholder</div>
+          <div class="fr-full"><strong>Planned Scope:</strong> View passenger manifests per schedule, real-time seat occupancy, and booking statuses.</div>
+        </div>
+      </div>
+
+      <h3 id="sec-3-5">3.5 Administrator Functional Requirements (FR-028 – FR-034)</h3>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-028: Admin Driver Application Queue</span><span class="badge badge-ok">Implemented (Browser UI Unverified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Endpoint:</strong> <code>GET /api/admin/drivers</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Filterable paginated review queue populated with applicant identity (<code>User</code>) and attached <code>Vehicle</code> list.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="implemented">
+        <div class="fr-head"><span class="fr-title">FR-029: Admin Driver Approval and Rejection</span><span class="badge badge-ok">Implemented (Atlas Transaction Verified)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Endpoint:</strong> <code>PATCH /api/admin/drivers/:id/verify</code></div>
+          <div class="fr-full"><strong>Processing &amp; Output:</strong> Transactional verification: prevents self-approval (<code>403</code>), aborts with <code>409</code> on inactive/ineligible applicant role, promotes eligible <code>rider</code> -&gt; <code>driver</code> on approval, and logs <code>verifiedBy</code> / <code>verifiedAt</code> or <code>rejectionReason</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-030: Admin User Management</span><span class="badge badge-plan">Planned (Backend Suspension Check Exists)</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Existing Check:</strong> <code>User.isActive</code> enforced in <code>protect</code> &amp; <code>loginUser</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Admin directory &amp; endpoints to list users and toggle <code>isActive</code>.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-031: Admin Bus Operator Approval and Rejection</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Model Existing:</strong> <code>BusOperator.js</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Review and atomically verify/reject bus operator companies and assign <code>bus_operator</code> role.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-032: Admin Vehicle, Bus, Route, and Schedule Oversight</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Models Existing:</strong> <code>Vehicle</code>, <code>Bus</code>, <code>Route</code>, <code>Schedule</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Inspect and moderate registered fleet assets and active schedules platform-wide.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-033: Admin Ride and Bus Booking Monitoring</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Models Existing:</strong> <code>Ride</code>, <code>BusBooking</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Filterable administrative monitoring tables across all rides and bus ticket bookings.</div>
+        </div>
+      </div>
+
+      <div class="fr-card" data-status="planned">
+        <div class="fr-head"><span class="fr-title">FR-034: Admin Payment Management and Platform Dashboard</span><span class="badge badge-plan">Planned</span></div>
+        <div class="fr-grid">
+          <div><strong>Role:</strong> Administrator</div><div><strong>Model Existing:</strong> <code>Payment</code></div>
+          <div class="fr-full"><strong>Planned Scope:</strong> Platform-wide operational counters, payment log auditing, and administrative refund tracking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="srs-section" id="sec-4">
+      <h2>4. External Interface Requirements</h2>
+      <h3>4.1 User Interfaces</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Screen / Component</th><th>Route</th><th>Guard</th><th>Purpose</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Home Page</strong> (<code>HomePage.jsx</code>)</td><td><code>/</code></td><td>Public</td><td>Overview, health status badge (<code>GET /api/health</code>), links</td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><strong>Login Page</strong> (<code>LoginPage.jsx</code>)</td><td><code>/login</code></td><td><code>PublicOnlyRoute</code></td><td>Email/password login + role redirect</td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><strong>Registration Page</strong> (<code>RegisterPage.jsx</code>)</td><td><code>/register</code></td><td><code>PublicOnlyRoute</code></td><td>Rider-only signup + auto-login</td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><strong>Rider Dashboard</strong> (<code>RiderDashboardPage.jsx</code>)</td><td><code>/rider</code></td><td><code>rider</code></td><td>Ride booking form, estimate, My Rides</td><td><span class="badge badge-ok">Implemented &amp; Verified</span></td></tr>
+            <tr><td><strong>Driver Application</strong> (<code>DriverApplicationPage.jsx</code>)</td><td><code>/driver/apply</code></td><td><code>rider</code>, <code>driver</code></td><td>Licence &amp; vehicle submission, status card</td><td><span class="badge badge-warn">Implemented (UI Unverified)</span></td></tr>
+            <tr><td><strong>Driver Dashboard</strong> (<code>DriverDashboardPage.jsx</code>)</td><td><code>/driver</code></td><td><code>driver</code></td><td>Availability, open rides, active ride lifecycle, history</td><td><span class="badge badge-warn">Implemented (UI Unverified)</span></td></tr>
+            <tr><td><strong>Admin Dashboard</strong> (<code>AdminDashboardPage.jsx</code>)</td><td><code>/admin</code></td><td><code>admin</code></td><td>Driver application review &amp; Approve/Reject controls</td><td><span class="badge badge-warn">Implemented (UI Unverified)</span></td></tr>
+            <tr><td><strong>Bus Operator Dashboard</strong> (<code>RoleDashboardPage.jsx</code>)</td><td><code>/operator</code></td><td><code>bus_operator</code></td><td>Upcoming bus operations placeholder</td><td><span class="badge badge-plan">Placeholder Only</span></td></tr>
+            <tr><td><strong>Unauthorized / Not Found</strong></td><td><code>/unauthorized</code>, <code>*</code></td><td>Public</td><td>Access denied &amp; 404 fallback</td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><strong>Bus Search, Seat Map, Payment History</strong></td><td>Planned</td><td>Public / <code>rider</code></td><td>Intercity bus booking &amp; checkout screens</td><td><span class="badge badge-plan">Planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.2 Hardware, Software, and Communication Interfaces</h3>
+      <ul>
+        <li><strong>Hardware</strong>: Standard desktop/mobile browser host (coordinates submitted manually via web inputs; no native GPS device API). Backend requires Node.js x64 host with outbound Atlas connectivity.</li>
+        <li><strong>Communication</strong>: HTTP/JSON (HTTPS in production), 10 KB max JSON body, browser <code>fetch</code> with <code>credentials: 'include'</code>, double-submit <code>X-CSRF-Token</code> header on non-GET mutations, explicit single-origin CORS matching <code>CLIENT_URL</code>. No Socket.IO / WebSockets implemented.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="srs-section" id="sec-5">
+      <h2>5. Non-Functional Requirements</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Category</th><th>Specification Summary</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>NFR-001</code></td><td>Password Security</td><td>Min length 8; hashed via <code>bcryptjs</code> (10 rounds); <code>select: false</code>; stripped on <code>toJSON</code>/<code>toObject</code>.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-002</code></td><td>JWT &amp; CSRF</td><td><code>httpOnly</code> JWT cookie, mandatory <code>JWT_SECRET</code>, <code>timingSafeEqual</code> double-submit CSRF on all mutations.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-003</code></td><td>RBAC &amp; Ownership</td><td>Server-side <code>authorize</code>, <code>requireVerifiedDriver</code>, ownership &amp; non-self-approval checks.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-004</code></td><td>Concurrency &amp; ACID</td><td>Atomic <code>Ride.findOneAndUpdate</code> claiming; Mongoose transactions on driver apply/verify; planned for bus holds.</td><td><span class="badge badge-ok">Rides/Admin Confirmed</span></td></tr>
+            <tr><td><code>NFR-005</code></td><td>Schema Invariants</td><td><code>Payment</code> XOR link hook; <code>Schedule</code> dynamic exclusion of expired seat holds.</td><td><span class="badge badge-ok">Confirmed at Model</span></td></tr>
+            <tr><td><code>NFR-006</code></td><td>Reliability</td><td><code>GET /api/health</code> DB reporter + graceful <code>SIGINT</code>/<code>SIGTERM</code> server/Mongo close.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-007</code></td><td>Usability</td><td>Client/server validation feedback, pending button states, redacted prod stack traces.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-008</code></td><td>Maintainability</td><td>Layered MVC + Service pattern, centralized <code>constants.js</code>, clean ESLint &amp; Vite build.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+            <tr><td><code>NFR-009</code></td><td>Performance</td><td>Unique/compound MongoDB indexes on hot queries; numeric latency SLAs not yet benchmarked.</td><td><span class="badge badge-warn">Indexes Done / SLAs Proposed</span></td></tr>
+            <tr><td><code>NFR-010</code></td><td>Scalability</td><td>Stateless cookie-JWT API design; production load/Socket.IO scaling targets proposed.</td><td><span class="badge badge-warn">Stateless Done / SLAs Proposed</span></td></tr>
+            <tr><td><code>NFR-011</code></td><td>Privacy &amp; Redaction</td><td><code>sanitizeDbError</code> omits Atlas URI/creds; driver ride list hides rider email/phone pre-accept.</td><td><span class="badge badge-ok">Confirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="srs-section" id="sec-6">
+      <h2>6. System Architecture</h2>
+      <p>RideFlow uses a decoupled <strong>Client–Server REST Architecture</strong> with a <strong>Layered MVC + Service Pattern</strong> on the backend. All diagrams below are embedded offline vector SVGs synchronized with <code>RIDEFLOW_SRS.md</code>.</p>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 1 — Overall System Architecture</span><span class="badge badge-ok">Core Implemented + Planned Highlighted</span></figcaption>
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overall System Architecture">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+          <rect x="14" y="45" width="145" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="86" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">React 19 + Vite</text>
+          <text x="86" y="92" text-anchor="middle" font-size="10.5" fill="#475569">Client SPA (Port 5173)</text>
+
+          <line x1="159" y1="79" x2="225" y2="79" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+          <text x="192" y="70" text-anchor="middle" font-size="9.5" fill="#475569">JSON + Cookies</text>
+
+          <rect x="227" y="18" width="380" height="224" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="417" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Express 5 Backend Pipeline (Server/ — Port 5000)</text>
+
+          <rect x="245" y="52" width="160" height="48" rx="6" fill="#fff" stroke="#2563eb"/>
+          <text x="325" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Security Middleware</text>
+          <text x="325" y="89" text-anchor="middle" font-size="9.5" fill="#475569">CORS, protect, authorize, CSRF, Zod</text>
+
+          <rect x="425" y="52" width="164" height="48" rx="6" fill="#fff" stroke="#2563eb"/>
+          <text x="507" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Controllers (HTTP)</text>
+          <text x="507" y="89" text-anchor="middle" font-size="9.5" fill="#475569">health, auth, ride, driver, admin</text>
+
+          <rect x="245" y="118" width="160" height="48" rx="6" fill="#fff" stroke="#2563eb"/>
+          <text x="325" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Business Services</text>
+          <text x="325" y="155" text-anchor="middle" font-size="9.5" fill="#475569">auth, fare, ride, driver, admin</text>
+
+          <rect x="425" y="118" width="164" height="48" rx="6" fill="#fff" stroke="#2563eb"/>
+          <text x="507" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Mongoose 9 Models</text>
+          <text x="507" y="155" text-anchor="middle" font-size="9.5" fill="#475569">10 Schemas + Constants</text>
+
+          <rect x="245" y="182" width="344" height="44" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="5,4"/>
+          <text x="417" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Planned Modules (Not Mounted Yet)</text>
+          <text x="417" y="217" text-anchor="middle" font-size="9.5" fill="#4338ca">BusOperator Routes, BusBooking Holds, Payment Checkout</text>
+
+          <line x1="405" y1="76" x2="423" y2="76" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="507" y1="100" x2="507" y2="112" stroke="#334155" stroke-width="1.4"/>
+          <line x1="507" y1="112" x2="325" y2="112" stroke="#334155" stroke-width="1.4"/>
+          <line x1="325" y1="112" x2="325" y2="116" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+          <line x1="405" y1="142" x2="423" y2="142" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+          <line x1="589" y1="142" x2="652" y2="142" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+          <rect x="654" y="102" width="152" height="80" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="730" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">MongoDB Atlas</text>
+          <text x="730" y="152" text-anchor="middle" font-size="10" fill="#047857">Replica Set + ACID TX</text>
+          <text x="730" y="167" text-anchor="middle" font-size="9.5" fill="#047857">10 Collections</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 2 — Frontend &amp; Backend Communication Sequence</span><span class="badge badge-ok">Implemented</span></figcaption>
+        <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frontend Backend Communication">
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <rect x="20" y="14" width="150" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="95" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">AuthContext &amp; api.js</text>
+          <rect x="235" y="14" width="170" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="320" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Express Security Chain</text>
+          <rect x="470" y="14" width="150" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="545" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Controller / Service</text>
+          <rect x="675" y="14" width="125" height="32" rx="6" fill="#ecfdf5" stroke="#059669"/><text x="737" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">MongoDB Atlas</text>
+
+          <line x1="95" y1="46" x2="95" y2="205" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+          <line x1="320" y1="46" x2="320" y2="205" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+          <line x1="545" y1="46" x2="545" y2="205" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+          <line x1="737" y1="46" x2="737" y2="205" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+
+          <line x1="95" y1="70" x2="318" y2="70" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <text x="206" y="64" text-anchor="middle" font-size="10" fill="#0f172a">1. GET /api/auth/csrf-token (bootstrap)</text>
+          <line x1="318" y1="92" x2="97" y2="92" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arr2)"/>
+          <text x="206" y="87" text-anchor="middle" font-size="10" fill="#475569">csrf_token cookie + in-memory token</text>
+
+          <line x1="95" y1="120" x2="318" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <text x="206" y="114" text-anchor="middle" font-size="10" fill="#0f172a">2. Mutation + Cookies + X-CSRF-Token</text>
+
+          <line x1="320" y1="142" x2="543" y2="142" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <text x="431" y="136" text-anchor="middle" font-size="10" fill="#0f172a">3. protect -&gt; authorize -&gt; csrf -&gt; Zod</text>
+
+          <line x1="545" y1="165" x2="735" y2="165" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)"/>
+          <text x="640" y="159" text-anchor="middle" font-size="10" fill="#0f172a">4. Query / Atomic TX</text>
+
+          <line x1="735" y1="190" x2="97" y2="190" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#arr2)"/>
+          <text x="415" y="185" text-anchor="middle" font-size="10" fill="#065f46">5. Safe JSON Response (never exposes passwordHash)</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 3 — Authentication &amp; CSRF Verification Workflow</span><span class="badge badge-ok">Implemented</span></figcaption>
+        <svg viewBox="0 0 820 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Authentication Flow">
+          <defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+          <rect x="14" y="25" width="135" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="81" y="47" text-anchor="middle" font-size="11" font-weight="700">POST /register|login</text><text x="81" y="63" text-anchor="middle" font-size="9.5" fill="#475569">JSON + CSRF Header</text>
+          <line x1="149" y1="51" x2="177" y2="51" stroke="#334155" stroke-width="1.4" marker-end="url(#arr3)"/>
+          <rect x="179" y="25" width="130" height="52" rx="6" fill="#fff" stroke="#2563eb"/><text x="244" y="47" text-anchor="middle" font-size="11" font-weight="700">csrfProtect()</text><text x="244" y="63" text-anchor="middle" font-size="9.5" fill="#475569">timingSafeEqual</text>
+          <line x1="309" y1="51" x2="337" y2="51" stroke="#334155" stroke-width="1.4" marker-end="url(#arr3)"/>
+          <rect x="339" y="25" width="128" height="52" rx="6" fill="#fff" stroke="#2563eb"/><text x="403" y="47" text-anchor="middle" font-size="11" font-weight="700">validate(Zod)</text><text x="403" y="63" text-anchor="middle" font-size="9.5" fill="#475569">role='rider' only on reg</text>
+          <line x1="467" y1="51" x2="495" y2="51" stroke="#334155" stroke-width="1.4" marker-end="url(#arr3)"/>
+          <rect x="497" y="25" width="145" height="52" rx="6" fill="#fff" stroke="#2563eb"/><text x="569" y="47" text-anchor="middle" font-size="11" font-weight="700">bcrypt &amp; isActive</text><text x="569" y="63" text-anchor="middle" font-size="9.5" fill="#475569">401 creds / 403 disabled</text>
+          <line x1="642" y1="51" x2="670" y2="51" stroke="#334155" stroke-width="1.4" marker-end="url(#arr3)"/>
+          <rect x="672" y="18" width="134" height="66" rx="6" fill="#ecfdf5" stroke="#059669"/><text x="739" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Issue Cookies</text><text x="739" y="56" text-anchor="middle" font-size="9.5" fill="#047857">httpOnly JWT (1d)</text><text x="739" y="70" text-anchor="middle" font-size="9.5" fill="#047857">+ Safe User JSON</text>
+          <text x="410" y="114" text-anchor="middle" font-size="10" fill="#92400e">Errors: CSRF mismatch -&gt; 403 | Invalid body -&gt; 400 | Duplicate email/phone -&gt; 409 | Bad login -&gt; 401</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 4 — Rider Local Ride Booking Workflow</span><span class="badge badge-ok">Implemented &amp; Browser Verified</span></figcaption>
+        <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rider Booking Flow">
+          <defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+          <rect x="14" y="26" width="160" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="94" y="49" text-anchor="middle" font-size="11" font-weight="700">1. Rider Inputs Form</text><text x="94" y="66" text-anchor="middle" font-size="9.5" fill="#475569">Coordinates + bike/auto/cab</text>
+          <line x1="174" y1="55" x2="206" y2="55" stroke="#334155" stroke-width="1.4" marker-end="url(#arr4)"/>
+          <rect x="208" y="26" width="180" height="58" rx="6" fill="#fff" stroke="#2563eb"/><text x="298" y="49" text-anchor="middle" font-size="11" font-weight="700">2. POST /api/rides/estimate</text><text x="298" y="66" text-anchor="middle" font-size="9.5" fill="#475569">Haversine + INR FARE_RATES</text>
+          <line x1="388" y1="55" x2="420" y2="55" stroke="#334155" stroke-width="1.4" marker-end="url(#arr4)"/>
+          <rect x="422" y="26" width="185" height="58" rx="6" fill="#fff" stroke="#2563eb"/><text x="514" y="49" text-anchor="middle" font-size="11" font-weight="700">3. POST /api/rides</text><text x="514" y="66" text-anchor="middle" font-size="9.5" fill="#475569">Server recalculates -&gt; 'requested'</text>
+          <line x1="607" y1="55" x2="639" y2="55" stroke="#334155" stroke-width="1.4" marker-end="url(#arr4)"/>
+          <rect x="641" y="26" width="165" height="58" rx="6" fill="#ecfdf5" stroke="#059669"/><text x="723" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">4. GET /api/rides/my</text><text x="723" y="66" text-anchor="middle" font-size="9.5" fill="#047857">Newest-first Ride History</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 5 — Driver Application &amp; Admin Verification Workflow</span><span class="badge badge-ok">Implemented &amp; Atlas Verified</span></figcaption>
+        <svg viewBox="0 0 820 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Driver Approval Workflow">
+          <defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+          <rect x="14" y="34" width="180" height="62" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="104" y="57" text-anchor="middle" font-size="11" font-weight="700">POST /api/driver/apply</text><text x="104" y="73" text-anchor="middle" font-size="9.5" fill="#475569">TX: DriverProfile (pending)</text><text x="104" y="86" text-anchor="middle" font-size="9.5" fill="#475569">+ Vehicle; role stays 'rider'</text>
+          <line x1="194" y1="65" x2="226" y2="65" stroke="#334155" stroke-width="1.4" marker-end="url(#arr5)"/>
+          <rect x="228" y="34" width="175" height="62" rx="6" fill="#fff" stroke="#2563eb"/><text x="315" y="57" text-anchor="middle" font-size="11" font-weight="700">GET /api/admin/drivers</text><text x="315" y="73" text-anchor="middle" font-size="9.5" fill="#475569">Admin reviews pending queue</text><text x="315" y="86" text-anchor="middle" font-size="9.5" fill="#475569">(/admin dashboard)</text>
+          <line x1="403" y1="65" x2="435" y2="65" stroke="#334155" stroke-width="1.4" marker-end="url(#arr5)"/>
+          <rect x="437" y="20" width="180" height="90" rx="6" fill="#fff" stroke="#2563eb"/><text x="527" y="43" text-anchor="middle" font-size="11" font-weight="700">PATCH /verify (TX)</text><text x="527" y="60" text-anchor="middle" font-size="9.5" fill="#475569">Blocks self-verify (403)</text><text x="527" y="75" text-anchor="middle" font-size="9.5" fill="#475569">Checks active rider|driver (409)</text><text x="527" y="90" text-anchor="middle" font-size="9.5" fill="#475569">Logs verifiedBy + verifiedAt</text>
+          <line x1="617" y1="45" x2="647" y2="38" stroke="#059669" stroke-width="1.4" marker-end="url(#arr5)"/>
+          <line x1="617" y1="84" x2="647" y2="95" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arr5)"/>
+          <rect x="649" y="14" width="156" height="48" rx="6" fill="#ecfdf5" stroke="#059669"/><text x="727" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Approved ('verified')</text><text x="727" y="49" text-anchor="middle" font-size="9.5" fill="#047857">Atomic User.role -&gt; 'driver'</text>
+          <rect x="649" y="76" width="156" height="48" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="727" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Rejected ('rejected')</text><text x="727" y="111" text-anchor="middle" font-size="9.5" fill="#b91c1c">Saves reason; stays rider</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card">
+        <figcaption><span>Diagram 6 — Driver Ride State Lifecycle</span><span class="badge badge-ok">Implemented (Mock Tested; UI Pending Verification)</span></figcaption>
+        <svg viewBox="0 0 820 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Driver Ride Lifecycle">
+          <defs><marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+          <rect x="16" y="22" width="118" height="44" rx="20" fill="#eff6ff" stroke="#1d4ed8"/><text x="75" y="48" text-anchor="middle" font-size="11.5" font-weight="700">requested</text>
+          <line x1="134" y1="44" x2="178" y2="44" stroke="#334155" stroke-width="1.5" marker-end="url(#arr6)"/><text x="156" y="36" text-anchor="middle" font-size="9">Atomic accept</text>
+          <rect x="180" y="22" width="118" height="44" rx="20" fill="#eff6ff" stroke="#1d4ed8"/><text x="239" y="48" text-anchor="middle" font-size="11.5" font-weight="700">accepted</text>
+          <line x1="298" y1="44" x2="342" y2="44" stroke="#334155" stroke-width="1.5" marker-end="url(#arr6)"/><text x="320" y="36" text-anchor="middle" font-size="9">arrivedAt</text>
+          <rect x="344" y="22" width="118" height="44" rx="20" fill="#eff6ff" stroke="#1d4ed8"/><text x="403" y="48" text-anchor="middle" font-size="11.5" font-weight="700">arrived</text>
+          <line x1="462" y1="44" x2="506" y2="44" stroke="#334155" stroke-width="1.5" marker-end="url(#arr6)"/><text x="484" y="36" text-anchor="middle" font-size="9">startedAt</text>
+          <rect x="508" y="22" width="124" height="44" rx="20" fill="#eff6ff" stroke="#1d4ed8"/><text x="570" y="48" text-anchor="middle" font-size="11.5" font-weight="700">in_progress</text>
+          <line x1="632" y1="44" x2="676" y2="44" stroke="#059669" stroke-width="1.5" marker-end="url(#arr6)"/><text x="654" y="36" text-anchor="middle" font-size="9">finalFare</text>
+          <rect x="678" y="22" width="124" height="44" rx="20" fill="#ecfdf5" stroke="#059669"/><text x="740" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">completed</text>
+          <path d="M 239 66 L 239 102 L 320 102" fill="none" stroke="#dc2626" stroke-width="1.3" marker-end="url(#arr6)"/>
+          <path d="M 403 66 L 403 102 L 365 102" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+          <rect x="322" y="84" width="160" height="36" rx="16" fill="#fef2f2" stroke="#dc2626"/><text x="402" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">cancelled (driver / pre-start)</text>
+        </svg>
+      </figure>
+
+      <figure class="diagram-card proposed">
+        <figcaption><span>Diagram 7 — Future Bus Ticket Reservation &amp; Payment Workflow</span><span class="badge badge-plan">PROPOSED — Models Ready; Endpoints Planned</span></figcaption>
+        <svg viewBox="0 0 820 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proposed Bus Booking Flow">
+          <defs><marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4338ca"/></marker></defs>
+          <rect x="14" y="26" width="170" height="58" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/><text x="99" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">1. Search Schedules</text><text x="99" y="65" text-anchor="middle" font-size="9.5" fill="#4338ca">Filter expired seat holds</text>
+          <line x1="184" y1="55" x2="216" y2="55" stroke="#4338ca" stroke-width="1.4" marker-end="url(#arr7)"/>
+          <rect x="218" y="26" width="185" height="58" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/><text x="310" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">2. Atomic Seat Hold TX</text><text x="310" y="65" text-anchor="middle" font-size="9.5" fill="#4338ca">Schedule.held + BusBooking (5m)</text>
+          <line x1="403" y1="55" x2="435" y2="55" stroke="#4338ca" stroke-width="1.4" marker-end="url(#arr7)"/>
+          <rect x="437" y="26" width="180" height="58" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/><text x="527" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">3. Payment Checkout TX</text><text x="527" y="65" text-anchor="middle" font-size="9.5" fill="#4338ca">Payment XOR busBookingId -&gt; paid</text>
+          <line x1="617" y1="55" x2="649" y2="55" stroke="#4338ca" stroke-width="1.4" marker-end="url(#arr7)"/>
+          <rect x="651" y="26" width="155" height="58" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/><text x="728" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">4. Confirmed / Expiry</text><text x="728" y="65" text-anchor="middle" font-size="9.5" fill="#4338ca">booked OR auto-release &gt;5m</text>
+          <text x="410" y="109" text-anchor="middle" font-size="10" fill="#4338ca">Note: All BusOperator, Bus, Route, Schedule, BusBooking, and Payment endpoints/UI remain Planned.</text>
+        </svg>
+      </figure>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="srs-section" id="sec-7">
+      <h2>7. Database Requirements</h2>
+      <p>All 10 Mongoose schemas live in <code>Server/models/</code> and export via <code>Server/models/index.js</code>. Collections marked <strong>Active</strong> power implemented endpoints; collections marked <strong>Schema Only (Planned Flows)</strong> have enforced validations and indexes awaiting future APIs.</p>
+
+      <figure class="diagram-card">
+        <figcaption><span>Entity-Relationship Diagram — Implemented Active vs. Schema-Ready Planned Collections</span></figcaption>
+        <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Database ER Diagram">
+          <rect x="20" y="18" width="140" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="90" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">User (users)</text>
+          <text x="90" y="55" text-anchor="middle" font-size="9.5" fill="#047857">PK _id | role, isActive</text>
+
+          <rect x="220" y="18" width="165" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="302" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">DriverProfile</text>
+          <text x="302" y="55" text-anchor="middle" font-size="9.5" fill="#047857">FK userId (1:1) | verifiedBy</text>
+
+          <rect x="445" y="18" width="150" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="520" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Vehicle</text>
+          <text x="520" y="55" text-anchor="middle" font-size="9.5" fill="#047857">FK driverProfileId, driverUserId</text>
+
+          <rect x="220" y="95" width="190" height="52" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="315" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Ride (rides)</text>
+          <text x="315" y="134" text-anchor="middle" font-size="9.5" fill="#047857">FK riderId, driverId, vehicleId</text>
+
+          <rect x="20" y="185" width="155" height="52" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <text x="97" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">BusOperator [Planned]</text>
+          <text x="97" y="222" text-anchor="middle" font-size="9.5" fill="#4338ca">FK userId (1:1)</text>
+
+          <rect x="210" y="185" width="180" height="52" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <text x="300" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Bus &amp; Route [Planned]</text>
+          <text x="300" y="222" text-anchor="middle" font-size="9.5" fill="#4338ca">FK operatorId -&gt; Schedule</text>
+
+          <rect x="425" y="185" width="175" height="52" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <text x="512" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">Schedule &amp; BusBooking</text>
+          <text x="512" y="222" text-anchor="middle" font-size="9.5" fill="#4338ca">5-min seat holds | FK riderId</text>
+
+          <rect x="635" y="95" width="165" height="62" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <text x="717" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">Payment [Planned]</text>
+          <text x="717" y="133" text-anchor="middle" font-size="9.5" fill="#4338ca">XOR: rideId OR busBookingId</text>
+          <text x="717" y="147" text-anchor="middle" font-size="9" fill="#4338ca">default: 'pending' | INR</text>
+
+          <line x1="160" y1="42" x2="218" y2="42" stroke="#059669" stroke-width="1.4"/>
+          <line x1="385" y1="42" x2="443" y2="42" stroke="#059669" stroke-width="1.4"/>
+          <line x1="90" y1="66" x2="90" y2="121" stroke="#059669" stroke-width="1.4"/>
+          <line x1="90" y1="121" x2="218" y2="121" stroke="#059669" stroke-width="1.4"/>
+          <line x1="520" y1="66" x2="520" y2="121" stroke="#059669" stroke-width="1.4"/>
+          <line x1="520" y1="121" x2="412" y2="121" stroke="#059669" stroke-width="1.4"/>
+          <line x1="70" y1="66" x2="70" y2="183" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <line x1="175" y1="211" x2="208" y2="211" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <line x1="390" y1="211" x2="423" y2="211" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <line x1="410" y1="126" x2="633" y2="126" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <line x1="600" y1="211" x2="717" y2="211" stroke="#6366f1" stroke-dasharray="4,3"/>
+          <line x1="717" y1="211" x2="717" y2="157" stroke="#6366f1" stroke-dasharray="4,3"/>
+        </svg>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Collection (Model)</th><th>Key Fields &amp; Types</th><th>Critical Constraints &amp; Indexes</th><th>Flow Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>users</code> (<code>User.js</code>)</td><td><code>name</code>, <code>email</code>, <code>phone</code>, <code>passwordHash</code> (select:false), <code>role</code>, <code>isActive</code></td><td>Unique <code>email</code> &amp; <code>phone</code>; 10-round bcrypt hook; stripped in JSON</td><td><span class="badge badge-ok">Active</span></td></tr>
+            <tr><td><code>driverprofiles</code> (<code>DriverProfile.js</code>)</td><td><code>userId</code>, <code>licenseNumber</code>, <code>licenseExpiry</code>, <code>verificationStatus</code>, <code>rejectionReason</code>, <code>verifiedAt</code>, <code>verifiedBy</code>, <code>isAvailable</code>, <code>ratingAverage</code>, <code>totalCompletedRides</code></td><td>Unique <code>userId</code> &amp; <code>licenseNumber</code>; index <code>{verificationStatus, isAvailable}</code>; pre-validate prevents unverified availability</td><td><span class="badge badge-ok">Active</span></td></tr>
+            <tr><td><code>vehicles</code> (<code>Vehicle.js</code>)</td><td><code>driverProfileId</code>, <code>driverUserId</code>, <code>vehicleType</code>, <code>make</code>, <code>model</code>, <code>color</code>, <code>plateNumber</code>, <code>seatCapacity</code>, <code>isActive</code></td><td>Unique <code>plateNumber</code>; indexes <code>{driverUserId, isActive}</code>, <code>{driverProfileId}</code></td><td><span class="badge badge-ok">Active</span></td></tr>
+            <tr><td><code>rides</code> (<code>Ride.js</code>)</td><td><code>riderId</code>, <code>driverId</code>, <code>vehicleId</code>, <code>vehicleType</code>, <code>pickupLocation</code>, <code>dropoffLocation</code>, <code>distanceKm</code>, <code>fareBreakdown</code>, <code>estimatedFare</code>, <code>finalFare</code>, <code>preferredPaymentMethod</code>, <code>status</code>, timestamps</td><td>Indexes <code>{status, vehicleType, createdAt}</code>, <code>{riderId, createdAt}</code>, <code>{driverId, status}</code></td><td><span class="badge badge-ok">Active</span></td></tr>
+            <tr><td><code>busoperators</code> (<code>BusOperator.js</code>)</td><td><code>userId</code>, <code>companyName</code>, <code>licenseNumber</code>, <code>contactPhone</code>, <code>contactEmail</code>, <code>verificationStatus</code>, <code>isActive</code></td><td>Unique <code>userId</code> &amp; <code>licenseNumber</code>; index <code>{verificationStatus, isActive}</code></td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+            <tr><td><code>buses</code> (<code>Bus.js</code>)</td><td><code>operatorId</code>, <code>busNumber</code>, <code>busName</code>, <code>busType</code>, <code>totalSeats</code> (10–60), <code>seatLayout[]</code>, <code>amenities[]</code></td><td>Unique <code>busNumber</code>; validates exact <code>seatLayout.length === totalSeats</code> &amp; unique seats</td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+            <tr><td><code>routes</code> (<code>Route.js</code>)</td><td><code>operatorId</code>, <code>originCity</code>, <code>destinationCity</code>, <code>distanceKm</code>, <code>estimatedDurationMinutes</code>, <code>boardingPoints[]</code>, <code>droppingPoints[]</code></td><td>Pre-validate ensures origin &ne; destination; index <code>{originCity, destinationCity, isActive}</code></td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+            <tr><td><code>schedules</code> (<code>Schedule.js</code>)</td><td><code>operatorId</code>, <code>busId</code>, <code>routeId</code>, <code>departureTime</code>, <code>arrivalTime</code>, <code>baseFare</code>, <code>totalSeats</code>, <code>reservedSeats[]</code>, <code>status</code></td><td>Pre-validate requires <code>arrivalTime &gt; departureTime</code>; computed <code>availableSeatsCount</code> drops expired holds</td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+            <tr><td><code>busbookings</code> (<code>BusBooking.js</code>)</td><td><code>bookingCode</code>, <code>riderId</code>, <code>scheduleId</code>, <code>operatorId</code>, <code>seatNumbers[]</code>, <code>passengers[]</code>, <code>totalAmount</code>, <code>status</code>, <code>holdExpiresAt</code></td><td>Unique <code>bookingCode</code>; validates non-empty unique seats matching passengers; index <code>{status, holdExpiresAt}</code></td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+            <tr><td><code>payments</code> (<code>Payment.js</code>)</td><td><code>payerId</code>, <code>bookingType</code>, <code>rideId</code>, <code>busBookingId</code>, <code>amount</code>, <code>currency</code>, <code>method</code>, <code>status</code>, <code>transactionRef</code></td><td>Strict XOR hook (`rideId` vs `busBookingId`); default `status: 'pending'`; sparse unique `transactionRef`</td><td><span class="badge badge-plan">Schema Only</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="srs-section" id="sec-8">
+      <h2>8. API Specification</h2>
+      <h3>8.1 Part A — Existing Implemented Endpoints (18 Routes)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method &amp; Endpoint</th><th>Role / Middleware</th><th>Input Summary</th><th>Success Response</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /api/health</code></td><td>Public</td><td>None</td><td><code>200</code>/<code>503</code> <code>{ success, message, database, status }</code></td></tr>
+            <tr><td><code>GET /api/auth/csrf-token</code></td><td>Public</td><td>None</td><td><code>200</code> <code>{ success, csrfToken }</code> + cookie</td></tr>
+            <tr><td><code>POST /api/auth/register</code></td><td>Public + <code>csrfProtect</code> + Zod</td><td><code>{ name, email, phone, password, role? }</code></td><td><code>201</code> <code>{ success, user }</code> + cookies</td></tr>
+            <tr><td><code>POST /api/auth/login</code></td><td>Public + <code>csrfProtect</code> + Zod</td><td><code>{ email, password }</code></td><td><code>200</code> <code>{ success, user }</code> + cookies</td></tr>
+            <tr><td><code>POST /api/auth/logout</code></td><td><code>csrfProtect</code></td><td>Empty</td><td><code>200</code> clears cookies</td></tr>
+            <tr><td><code>GET /api/auth/me</code></td><td><code>protect</code></td><td>None</td><td><code>200</code> <code>{ success, user }</code></td></tr>
+            <tr><td><code>POST /api/rides/estimate</code></td><td><code>protect</code>, <code>rider</code>, <code>csrf</code>, Zod</td><td><code>vehicleType</code>, <code>pickupLocation</code>, <code>dropoffLocation</code></td><td><code>200</code> <code>{ estimate }</code> (INR)</td></tr>
+            <tr><td><code>POST /api/rides</code></td><td><code>protect</code>, <code>rider</code>, <code>csrf</code>, Zod</td><td>Locations, <code>vehicleType</code>, <code>preferredPaymentMethod?</code></td><td><code>201</code> <code>{ success, ride }</code></td></tr>
+            <tr><td><code>GET /api/rides/my</code></td><td><code>protect</code>, <code>rider</code>, query Zod</td><td><code>?page&amp;limit</code></td><td><code>200</code> <code>{ rides, pagination }</code></td></tr>
+            <tr><td><code>GET /api/rides/available</code></td><td><code>protect</code>, <code>driver</code>, <code>requireVerifiedDriver</code></td><td><code>?page&amp;limit&amp;vehicleType?</code></td><td><code>200</code> <code>{ rides, pagination }</code></td></tr>
+            <tr><td><code>GET /api/rides/driver/my</code></td><td><code>protect</code>, <code>driver</code>, <code>requireVerifiedDriver</code></td><td><code>?page&amp;limit</code></td><td><code>200</code> <code>{ rides, pagination }</code></td></tr>
+            <tr><td><code>PATCH /api/rides/:id/accept</code></td><td><code>protect</code>, <code>driver</code>, <code>requireVerifiedDriver</code>, <code>csrf</code></td><td>Param <code>:id</code></td><td><code>200</code> <code>{ ride }</code> / <code>409</code> conflict</td></tr>
+            <tr><td><code>PATCH /api/rides/:id/status</code></td><td><code>protect</code>, <code>driver</code>, <code>requireVerifiedDriver</code>, <code>csrf</code>, Zod</td><td><code>{ status, cancellationReason? }</code></td><td><code>200</code> <code>{ ride }</code></td></tr>
+            <tr><td><code>POST /api/driver/apply</code></td><td><code>protect</code>, <code>rider|driver</code>, <code>csrf</code>, Zod</td><td>Licence + <code>vehicle</code> object</td><td><code>201</code> <code>{ profile, vehicle }</code></td></tr>
+            <tr><td><code>GET /api/driver/profile</code></td><td><code>protect</code>, <code>rider|driver</code></td><td>None</td><td><code>200</code> <code>{ profile, vehicles }</code></td></tr>
+            <tr><td><code>PATCH /api/driver/availability</code></td><td><code>protect</code>, <code>driver</code>, <code>requireVerifiedDriver</code>, <code>csrf</code>, Zod</td><td><code>{ isAvailable }</code></td><td><code>200</code> <code>{ profile }</code></td></tr>
+            <tr><td><code>GET /api/admin/drivers</code></td><td><code>protect</code>, <code>admin</code>, query Zod</td><td><code>?status&amp;page&amp;limit</code></td><td><code>200</code> <code>{ applications, pagination }</code></td></tr>
+            <tr><td><code>PATCH /api/admin/drivers/:id/verify</code></td><td><code>protect</code>, <code>admin</code>, <code>csrf</code>, Zod</td><td><code>{ status, rejectionReason? }</code></td><td><code>200</code> <code>{ profile, user, vehicles }</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8.2 Part B — Proposed Future Endpoints (Planned — Not Yet Mounted)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method &amp; Proposed Route</th><th>Intended Access</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>PATCH /api/rides/:id/cancel</code></td><td>Rider (Owner)</td><td>Cancel own ride prior to driver start</td></tr>
+            <tr><td><code>POST /api/operator/apply</code></td><td>Authenticated User</td><td>Submit BusOperator application</td></tr>
+            <tr><td><code>POST/GET /api/operator/buses|routes|schedules</code></td><td>Verified Bus Operator</td><td>Manage bus layouts, routes &amp; schedules</td></tr>
+            <tr><td><code>GET /api/buses/search</code>, <code>/schedules/:id/seats</code></td><td>Public / Rider</td><td>Search buses &amp; view active available seats</td></tr>
+            <tr><td><code>POST /api/bus-bookings/hold</code></td><td>Rider</td><td>Atomic 5-minute seat hold creation</td></tr>
+            <tr><td><code>GET/PATCH /api/bus-bookings/my|/:id/cancel</code></td><td>Rider (Owner)</td><td>View reservations or cancel &amp; release seats</td></tr>
+            <tr><td><code>POST/GET /api/payments/checkout|/my</code></td><td>Rider / Driver</td><td>Simulated checkout, cash confirmation, receipts</td></tr>
+            <tr><td><code>PATCH /api/admin/operators/:id/verify</code></td><td>Admin</td><td>Approve or reject BusOperator accounts</td></tr>
+            <tr><td><code>GET/PATCH /api/admin/users|rides|bus-bookings|payments</code></td><td>Admin</td><td>User status toggling &amp; platform monitoring</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section class="srs-section" id="sec-9">
+      <h2>9. Business Rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Rule</th><th>Enforcement Point</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>BR-001</code></td><td>Public registration restricted strictly to <code>rider</code>.</td><td><code>registerSchema</code> &amp; <code>authService</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-002</code></td><td>Protected routes reject invalid JWTs (<code>401</code>) &amp; inactive users (<code>403</code>).</td><td><code>protect</code> &amp; <code>loginUser</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-003</code></td><td>All mutations require matching CSRF cookie + <code>X-CSRF-Token</code> header.</td><td><code>csrfProtect</code> (<code>timingSafeEqual</code>)</td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-004</code></td><td>Only verified drivers may browse, claim, or update rides / availability.</td><td><code>authorize('driver')</code> + <code>requireVerifiedDriver</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-005</code></td><td>Admin driver verification executes atomically; self-approval returns <code>403</code>.</td><td><code>adminService.verifyDriverApplication</code> (TX)</td><td><span class="badge badge-ok">Atlas Verified</span></td></tr>
+            <tr><td><code>BR-006</code></td><td>Distance (Haversine) and INR fares calculated strictly on backend.</td><td><code>fareService.js</code> + <code>constants.js</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-007</code></td><td>At most one driver can claim a ride; busy drivers cannot double-accept.</td><td>Atomic <code>Ride.findOneAndUpdate</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-008</code></td><td>Ride lifecycle transitions strictly ordered; only assigned driver can update.</td><td><code>rideService.updateRideStatusByDriver</code></td><td><span class="badge badge-ok">Implemented</span></td></tr>
+            <tr><td><code>BR-009</code></td><td><code>Payment</code> defaults to <code>pending</code> with strict XOR <code>rideId</code> vs <code>busBookingId</code>.</td><td><code>Payment.js</code> pre-validate hook</td><td><span class="badge badge-plan">Model Ready</span></td></tr>
+            <tr><td><code>BR-010</code></td><td>Bus seat holds expire after 5 minutes and drop dynamically from availability.</td><td><code>Schedule.getActiveReservedSeats()</code></td><td><span class="badge badge-plan">Model Ready</span></td></tr>
+            <tr><td><code>BR-011</code></td><td>Only verified bus operators can publish schedules.</td><td><code>requireVerifiedOperator</code></td><td><span class="badge badge-plan">Middleware Ready</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section class="srs-section" id="sec-10">
+      <h2>10. Testing Requirements</h2>
+      <h3>10.1 Automated Tests Recorded</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Suite</th><th>Execution Environment</th><th>Observed Scope &amp; Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>verify_phase4.js</code></td><td>Local Node (in-memory DB stubs) + live <code>/api/health</code></td><td><strong>Passed:</strong> bcrypt hash/exclusion, <code>Payment</code> XOR, expired hold calculation, middleware/index checks.</td></tr>
+            <tr><td><code>verify_phase5_2_auth.js</code></td><td>Local Node (in-memory <code>User</code>) + live health &amp; CSRF endpoints</td><td><strong>Passed:</strong> rider-only register, login, inactive reject, CSRF <code>403</code>, cookie logout, role redirects.</td></tr>
+            <tr><td><code>verify_phase6_2_mocked.js</code></td><td>Local Node (mocked persistence stores)</td><td><strong>Passed:</strong> <code>401</code>/<code>403</code> driver guards, concurrent accept <code>[200, 409]</code>, full lifecycle, invalid transitions.</td></tr>
+            <tr><td><code>verify_driver_approval_atlas.js</code></td><td><strong>Live MongoDB Atlas</strong></td><td><strong>Passed:</strong> atomic driver approval promotes <code>rider -&gt; driver</code>, preserves audit fields, blocks self-approval (<code>403</code>), rolls back invalid role (<code>409</code>).</td></tr>
+            <tr><td><code>Client</code> Lint &amp; Vite Build</td><td>Workspace CLI</td><td><strong>Passed:</strong> ESLint zero errors + Vite build (<code>47</code> modules).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>10.2 Manual Browser Tests Recorded vs. Pending</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>Verification Status</th></tr></thead>
+          <tbody>
+            <tr><td>Rider registration, login, session persistence, logout, fare estimate, booking &amp; My Rides in Atlas</td><td><span class="badge badge-ok">Manually Verified in Browser</span></td></tr>
+            <tr><td><code>/driver/apply</code>, <code>/admin</code> approve/reject UI, <code>PATCH /api/driver/availability</code>, <code>/driver</code> accept/lifecycle/history UI</td><td><span class="badge badge-warn">Not Yet Verified in Browser</span></td></tr>
+            <tr><td>Multi-tab concurrent driver accept race test in browser against Atlas</td><td><span class="badge badge-warn">Not Yet Performed</span></td></tr>
+            <tr><td>Bus Operator CRUD, seat selection concurrency, 5-min TTL expiration, simulated checkout &amp; refund</td><td><span class="badge badge-plan">Planned (Not Implemented)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 11 -->
+    <section class="srs-section" id="sec-11">
+      <h2>11. Future Scope</h2>
+      <ul>
+        <li><strong>Bus Operator Fleet &amp; Scheduling Module (Phase 7):</strong> Operator verification workflow, bus seat-layout builder, route boarding/dropping point manager, schedule publishing.</li>
+        <li><strong>Bus Ticket Search &amp; Atomic Seat Reservations (Phase 7–8):</strong> Schedule search UI, interactive lower/upper deck seat selection, 5-minute atomic seat hold transactions, and automatic expiration cleanup.</li>
+        <li><strong>Payments Engine:</strong> Simulated online checkout and driver cash confirmation (Phase 8), extensible to Razorpay/Stripe webhooks in production.</li>
+        <li><strong>Real-Time Updates &amp; Mapping:</strong> Socket.IO room broadcasts replacing manual refresh/polling, plus GPS map/routing API integration.</li>
+        <li><strong>Extended Governance &amp; UX:</strong> Rider ride cancellation, Admin global monitoring &amp; user activation UI, SMS/email notifications, promo codes, and mobile apps.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 12 -->
+    <section class="srs-section" id="sec-12">
+      <h2>12. Appendices and Glossary</h2>
+      <h3>12.1 Appendix A — Centralized Constants (<code>Server/config/constants.js</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Constant</th><th>Configured Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>CURRENCY</code> / <code>SEAT_HOLD_MINUTES</code></td><td><code>'INR'</code> / <code>5</code> minutes</td></tr>
+            <tr><td><code>FARE_RATES.bike</code></td><td><code>baseFare: 20</code>, <code>perKmRate: 8</code>, <code>minimumFare: 25</code> (INR)</td></tr>
+            <tr><td><code>FARE_RATES.auto</code></td><td><code>baseFare: 30</code>, <code>perKmRate: 12</code>, <code>minimumFare: 35</code> (INR)</td></tr>
+            <tr><td><code>FARE_RATES.cab</code></td><td><code>baseFare: 50</code>, <code>perKmRate: 18</code>, <code>minimumFare: 65</code> (INR)</td></tr>
+            <tr><td><code>COOKIE_NAMES</code> &amp; Header</td><td><code>rideflow_token</code> (httpOnly), <code>csrf_token</code>, header <code>x-csrf-token</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>12.2 Appendix B — Glossary</h3>
+      <ul>
+        <li><strong>Atomic Update:</strong> Single indivisible MongoDB operation (e.g., <code>findOneAndUpdate</code>) preventing race conditions when two drivers claim one ride.</li>
+        <li><strong>Double-Submit CSRF Protection:</strong> Security pattern pairing a JS-readable cookie with an identical request header (<code>X-CSRF-Token</code>).</li>
+        <li><strong>Haversine Formula:</strong> Great-circle Earth surface distance calculation between pickup and destination coordinates.</li>
+        <li><strong>Multi-Document Transaction:</strong> MongoDB ACID session wrapping multiple document writes (e.g., Driver approval promoting <code>User.role</code> + updating <code>DriverProfile</code>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <button type="button" class="back-top no-print" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top &uarr;</button>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const searchMeta = document.getElementById('searchMeta');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const sections = Array.from(document.querySelectorAll('.srs-section'));
+      const frCards = Array.from(document.querySelectorAll('.fr-card'));
+      const tocLinks = Array.from(document.querySelectorAll('#tocNav a'));
+      const sidebar = document.getElementById('sidebar');
+      const menuBtn = document.getElementById('menuToggleBtn');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleSections = 0;
+        let visibleFrs = 0;
+
+        frCards.forEach(function (card) {
+          const status = card.getAttribute('data-status');
+          const statusOk = activeFilter === 'all' || status === activeFilter;
+          const textOk = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = statusOk && textOk;
+          card.classList.toggle('is-hidden', !show);
+          if (show) visibleFrs += 1;
+        });
+
+        sections.forEach(function (sec) {
+          if (!query) {
+            sec.classList.remove('is-hidden');
+            visibleSections += 1;
+            return;
+          }
+          const text = sec.textContent.toLowerCase();
+          const hasMatch = text.indexOf(query) !== -1;
+          sec.classList.toggle('is-hidden', !hasMatch);
+          if (hasMatch) visibleSections += 1;
+        });
+
+        if (query) {
+          searchMeta.textContent = visibleSections + ' section(s), ' + visibleFrs + ' FR(s) match';
+        } else if (activeFilter !== 'all') {
+          searchMeta.textContent = 'Showing ' + visibleFrs + ' ' + activeFilter + ' FR(s)';
+        } else {
+          searchMeta.textContent = '34 Functional Requirements indexed';
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        activeFilter = 'all';
+        filterBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === 'all'); });
+        applyFilters();
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          applyFilters();
+        });
+      });
+
+      menuBtn.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+      });
+
+      tocLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          tocLinks.forEach(function (l) { l.classList.remove('active'); });
+          link.classList.add('active');
+          if (window.innerWidth <= 960) sidebar.classList.remove('open');
+        });
+      });
+
+      var targets = tocLinks.map(function (l) {
+        var id = l.getAttribute('href').slice(1);
+        return { link: l, el: document.getElementById(id) };
+      }).filter(function (item) { return item.el; });
+
+      window.addEventListener('scroll', function () {
+        var scrollPos = window.scrollY + 120;
+        var current = targets[0];
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].el.offsetTop <= scrollPos) current = targets[i];
+        }
+        if (current) {
+          tocLinks.forEach(function (l) { l.classList.remove('active'); });
+          current.link.classList.add('active');
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

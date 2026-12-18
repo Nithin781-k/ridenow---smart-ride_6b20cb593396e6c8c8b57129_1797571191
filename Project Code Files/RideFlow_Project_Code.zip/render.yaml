@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: rideflow-api
+    runtime: node
+    rootDir: Server
+    # Use free for initial staging verification; upgrade to starter (always-on single instance)
+    # before live production traffic so Socket.IO, rate limiters, and 60s seat-hold sweeps stay warm.
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      # Cross-site HTTPS cookies required when Vercel (*.vercel.app) calls Render (*.onrender.com).
+      # Set COOKIE_CROSS_SITE=false only if frontend and backend share the same root site/domain.
+      - key: COOKIE_CROSS_SITE
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      # Enter MongoDB Atlas URI pointing explicitly to /rideflow_production (never /test).
+      - key: MONGO_URI
+        sync: false
+      # Enter exact deployed Vercel HTTPS origin(s) with no trailing slash (comma-separated if multiple,
+      # e.g. https://ride-flow-hdu7hm6ud-ride-flow2.vercel.app,https://ride-flow-me81.vercel.app).
+      - key: CLIENT_URL
+        sync: false
+      # Optional additional comma-separated allowed frontend origins
+      - key: CLIENT_ORIGINS
+        sync: false
+      # Keep Razorpay in Test Mode (rzp_test_*) until staging verification & Live KYC are complete.
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false

@@ -1,0 +1,155 @@
+:root {
+  /* Official RideFlow Palette: Black + White + Red + Peach */
+  --rf-black: #111111;
+  --rf-black-soft: #1c1c1c;
+  --rf-white: #ffffff;
+  --rf-warm-white: #faf9f6;
+  --rf-red: #e54848;
+  --rf-red-dark: #cf3737;
+  --rf-peach: #f6c7b5;
+  --rf-peach-light: #fff0e9;
+  --rf-grey: #777777;
+  --rf-border: #e5e5e5;
+
+  /* Semantic tokens derived strictly from official palette */
+  --rf-primary: var(--rf-red);
+  --rf-primary-hover: var(--rf-red-dark);
+  --rf-primary-light: var(--rf-peach-light);
+  --rf-primary-border: var(--rf-peach);
+
+  --rf-bg: var(--rf-warm-white);
+  --rf-surface: var(--rf-white);
+  --rf-surface-subtle: var(--rf-warm-white);
+  --rf-text: var(--rf-black);
+  --rf-text-muted: var(--rf-grey);
+  --rf-border-strong: #d4d4d4;
+
+  --rf-danger: var(--rf-red-dark);
+  --rf-danger-light: var(--rf-peach-light);
+  --rf-danger-border: var(--rf-peach);
+
+  --rf-radius-sm: 6px;
+  --rf-radius-md: 10px;
+  --rf-radius-lg: 14px;
+  --rf-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.05);
+  --rf-shadow-md: 0 8px 24px rgba(17, 17, 17, 0.07);
+
+  /* Compatibility aliases */
+  --bg: var(--rf-surface);
+  --page-bg: var(--rf-bg);
+  --text: var(--rf-text-muted);
+  --text-h: var(--rf-text);
+  --border: var(--rf-border);
+  --code-bg: var(--rf-warm-white);
+  --accent: var(--rf-red);
+  --accent-bg: var(--rf-peach-light);
+  --accent-border: var(--rf-peach);
+  --shadow: var(--rf-shadow-sm);
+
+  --sans: 'Inter', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --heading: 'Inter', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  color-scheme: light;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--rf-text);
+  background-color: var(--rf-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--rf-bg);
+  color: var(--rf-text);
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background-color: var(--rf-bg);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  color: var(--rf-text);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--rf-red);
+}
+
+a:hover {
+  color: var(--rf-red-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--rf-red);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--rf-warm-white);
+  color: var(--rf-black);
+  border: 1px solid var(--rf-border);
+}

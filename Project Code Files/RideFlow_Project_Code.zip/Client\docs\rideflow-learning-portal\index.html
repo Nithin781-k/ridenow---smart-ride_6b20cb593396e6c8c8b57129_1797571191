@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RideFlow — Beginner MERN Learning &amp; Setup Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">RF</div>
+        <div class="brand-meta">
+          <strong>RideFlow Learning Portal</strong>
+          <span>Beginner MERN Textbook &amp; Setup Guide</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="searchInput" placeholder="Search modules, terms, commands, errors..." aria-label="Search documentation" autocomplete="off" />
+      <span class="kbd-hint">Ctrl+K</span>
+      <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="overall-pill" id="overallProgressPill">Progress: 0%</span>
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Switch Light/Dark Theme">Theme</button>
+      <button type="button" class="icon-btn reset-btn" id="resetProgressBtn" title="Reset saved checklist progress">Reset</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Learning modules">
+      <div class="sidebar-progress-card">
+        <div class="sidebar-progress-top">
+          <span>Overall Course Progress</span>
+          <span id="sidebarProgressPct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="sidebarProgressBar"></div></div>
+      </div>
+
+      <button type="button" class="nav-item active" data-module="module-0">
+        <span class="nav-item-main"><span class="nav-num">M0</span><span>Welcome to RideFlow</span></span>
+        <span class="nav-status-dot" data-dot="module-0" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-1">
+        <span class="nav-item-main"><span class="nav-num">M1</span><span>Development Environment</span></span>
+        <span class="nav-status-dot" data-dot="module-1" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-2">
+        <span class="nav-item-main"><span class="nav-num">M2</span><span>RideFlow Folder Structure</span></span>
+        <span class="nav-status-dot" data-dot="module-2" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-3">
+        <span class="nav-item-main"><span class="nav-num">M3</span><span>Understanding the Frontend</span></span>
+        <span class="nav-status-dot" data-dot="module-3" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-4">
+        <span class="nav-item-main"><span class="nav-num">M4</span><span>Understanding the Backend</span></span>
+        <span class="nav-status-dot" data-dot="module-4" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-5">
+        <span class="nav-item-main"><span class="nav-num">M5</span><span>Setting Up MongoDB Atlas</span></span>
+        <span class="nav-status-dot" data-dot="module-5" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-6">
+        <span class="nav-item-main"><span class="nav-num">M6</span><span>Running RideFlow Locally</span></span>
+        <span class="nav-status-dot" data-dot="module-6" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-7">
+        <span class="nav-item-main"><span class="nav-num">M7</span><span>Git and GitHub</span></span>
+        <span class="nav-status-dot" data-dot="module-7" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-8">
+        <span class="nav-item-main"><span class="nav-num">M8</span><span>Existing RideFlow Features</span></span>
+        <span class="nav-status-dot" data-dot="module-8" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-9">
+        <span class="nav-item-main"><span class="nav-num">M9</span><span>How to Test RideFlow</span></span>
+        <span class="nav-status-dot" data-dot="module-9" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-10">
+        <span class="nav-item-main"><span class="nav-num">M10</span><span>Deployment Fundamentals</span></span>
+        <span class="nav-status-dot" data-dot="module-10" title="Status"></span>
+      </button>
+      <button type="button" class="nav-item" data-module="module-11">
+        <span class="nav-item-main"><span class="nav-num">M11</span><span>Troubleshooting Reference</span></span>
+        <span class="nav-status-dot" data-dot="module-11" title="Status"></span>
+      </button>
+    </aside>
+
+    <main class="main">
+      <div class="doc-wrap">
+
+        <!-- MODULE 0 -->
+        <section id="module-0" class="module-section active" data-title="Module 0 — Welcome to RideFlow">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 0 • Start Here</span>
+              <span class="badge badge-todo" data-module-badge="module-0">Not Started</span>
+            </div>
+            <h1>Welcome to RideFlow</h1>
+            <p class="module-lead">
+              A beginner-friendly guide to understanding what RideFlow is, what MERN Stack means, and how a modern web app works from end to end.
+            </p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-0"></div></div>
+              <span class="module-progress-label" data-module-text="module-0">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Plain-English Overview</span>
+            <h3>What is RideFlow and What Problem Does It Solve?</h3>
+            <p>
+              <strong>RideFlow</strong> is a transportation booking web application located at <code>E:\RIDEFLOW</code>. It combines two travel services in one place:
+            </p>
+            <ul>
+              <li><strong>Local Ride Booking (Implemented):</strong> Riders can calculate an estimated fare in INR and book nearby <strong>bikes</strong>, <strong>autos</strong>, or <strong>cabs</strong>. Drivers apply with licence &amp; vehicle details, get approved by an Admin, and accept/complete rides.</li>
+              <li><strong>Bus Ticket Reservation (Database Models &amp; Plan Ready; UI/APIs Planned):</strong> Bus operators will manage buses, routes, and schedules so riders can select seats.</li>
+            </ul>
+
+            <h3>Think of a Web App Like a Restaurant</h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>1. Frontend (React + Vite) = The Dining Room</h4>
+                <p>Everything the user sees and clicks in Chrome (buttons, forms, dashboards). In RideFlow, this lives in <code>Client/</code>. It must <strong>never</strong> hold database passwords because anyone can view browser code.</p>
+              </div>
+              <div class="card">
+                <h4>2. Backend (Node.js + Express) = The Kitchen</h4>
+                <p>The server that checks rules, hashes passwords, calculates fares, and decides who is allowed to do what. In RideFlow, this lives in <code>Server/</code>.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h4>3. Database (MongoDB Atlas) = The Storage Pantry</h4>
+              <p>A cloud database where user accounts, driver profiles, vehicles, and rides are saved permanently so data is still there after you close your laptop.</p>
+            </div>
+
+            <h3>What Does "MERN Stack" Mean?</h3>
+            <ul>
+              <li><strong>M — MongoDB:</strong> Stores your data in flexible JSON-like records called <em>documents</em>.</li>
+              <li><strong>E — Express.js:</strong> Helps Node.js receive web requests (like <code>POST /api/auth/login</code>) and send back JSON answers.</li>
+              <li><strong>R — React:</strong> Builds interactive screens out of reusable pieces called <em>components</em>.</li>
+              <li><strong>N — Node.js:</strong> Lets your computer run JavaScript outside a web browser so you can write the backend in JavaScript too.</li>
+            </ul>
+          </div>
+
+          <div class="diagram">
+            <h3>How All Three Parts Communicate</h3>
+            <div class="flow-row">
+              <div class="flow-step"><strong>User</strong><span>Clicks a button in Chrome</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>React Frontend</strong><span><code>Client/</code> sends HTTP request</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>Express Backend</strong><span><code>Server/</code> checks rules</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>MongoDB Atlas</strong><span>Saves &amp; returns data</span></div>
+            </div>
+          </div>
+
+          <h3>What You Will Learn in This Portal</h3>
+          <p>By working through Modules 0 to 11, you will learn how to install developer tools, read every folder in RideFlow, connect MongoDB Atlas safely, run both servers, save versions with Git &amp; GitHub, test features, and prepare for deployment.</p>
+
+          <h3>Module 0 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-0" data-task="m0-1" /><div><span class="task-title">I understand the difference between Frontend, Backend, and Database</span><span class="task-sub">Frontend = browser UI; Backend = server rules; Database = permanent storage.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-0" data-task="m0-2" /><div><span class="task-title">I know what M-E-R-N stands for</span><span class="task-sub">MongoDB, Express.js, React, Node.js.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-0" data-task="m0-3" /><div><span class="task-title">I know why React never connects directly to MongoDB Atlas</span><span class="task-sub">Secrets belong on the Backend (<code>Server/</code>), never inside browser code.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 1 -->
+        <section id="module-1" class="module-section" data-title="Module 1 — Understanding the Development Environment">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 1 • Tools &amp; Basics</span>
+              <span class="badge badge-todo" data-module-badge="module-1">Not Started</span>
+            </div>
+            <h1>Understanding the Development Environment</h1>
+            <p class="module-lead">Learn what each tool on your Windows computer actually does, how to open PowerShell, and how to install and verify every required program.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-1"></div></div>
+              <span class="module-progress-label" data-module-text="module-1">0 / 4 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Expand Any Term You Don't Know</span>
+            <details class="term-box" open>
+              <summary>Operating System (Windows 10 / 11)</summary>
+              <div class="term-body"><p>The master software that manages your laptop's files, memory, keyboard, screen, and programs. On Windows, drives look like <code>C:\</code> or <code>E:\</code>.</p></div>
+            </details>
+            <details class="term-box">
+              <summary>Project Folder &amp; File Extensions (<code>.js</code>, <code>.jsx</code>, <code>.json</code>, <code>.css</code>, <code>.html</code>, <code>.env</code>)</summary>
+              <div class="term-body">
+                <p>A <strong>project folder</strong> (<code>E:\RIDEFLOW</code>) holds all files belonging to one app. The letters after the dot tell your computer what kind of file it is:</p>
+                <ul>
+                  <li><code>.html</code> — Web page skeleton (<code>Client/index.html</code>).</li>
+                  <li><code>.css</code> — Colors, fonts, spacing, and layout rules (<code>App.css</code>).</li>
+                  <li><code>.js</code> — Standard JavaScript code (used in <code>Server/</code> and helper files).</li>
+                  <li><code>.jsx</code> — JavaScript + React UI tags (used for React components in <code>Client/src/</code>).</li>
+                  <li><code>.json</code> — Structured key/value data file (like <code>package.json</code>).</li>
+                  <li><code>.env</code> — Private environment settings (passwords, port numbers).</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term-box">
+              <summary>VS Code, Terminal, and PowerShell</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>VS Code:</strong> A free code editor made for programmers (color-codes code, shows folders, and has a built-in terminal).</li>
+                  <li><strong>Terminal:</strong> A text window where you type commands to your computer instead of clicking icons.</li>
+                  <li><strong>PowerShell:</strong> The built-in Windows command shell where we run <code>cd</code>, <code>npm</code>, and <code>git</code> commands.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term-box">
+              <summary>Node.js, npm, and Browser (Google Chrome)</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>Node.js:</strong> Runs JavaScript on your computer (needed for the backend server and Vite).</li>
+                  <li><strong>npm (Node Package Manager):</strong> Installs free open-source code libraries (called <em>packages</em>) from the internet into <code>node_modules/</code>. Comes automatically with Node.js.</li>
+                  <li><strong>Browser (Chrome):</strong> Displays your React frontend (<code>http://localhost:5173</code>) and gives you DevTools (<code>F12</code>) to inspect network calls.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — Install &amp; Verify Tools</span>
+
+            <h3>How to Open PowerShell (Two Easy Ways)</h3>
+            <ol>
+              <li><strong>From Windows Start Menu:</strong> Press the <code>Windows</code> key, type <code>PowerShell</code>, and press <code>Enter</code>.</li>
+              <li><strong>Inside VS Code:</strong> Open VS Code → press <code>Ctrl + ~</code> (or click top menu <em>Terminal → New Terminal</em>).</li>
+            </ol>
+
+            <div class="eight-q">
+              <div class="q-item"><strong>1. What are we doing?</strong>Installing VS Code, Node.js (LTS), Git, and Google Chrome.</div>
+              <div class="q-item"><strong>2. Why are we doing it?</strong>VS Code edits code, Node+npm run React and Express, Git tracks versions, Chrome tests the UI.</div>
+              <div class="q-item"><strong>3. Software / Websites Needed</strong>code.visualstudio.com • nodejs.org (LTS) • git-scm.com • google.com/chrome</div>
+              <div class="q-item"><strong>4. Where to open &amp; verify?</strong>Run the verification commands inside Windows PowerShell.</div>
+            </div>
+
+            <h3>Exact Installation &amp; Verification Steps</h3>
+            <ol>
+              <li><strong>VS Code:</strong> Download Windows installer from <code>https://code.visualstudio.com</code> → run installer → check <em>Add "Open with Code"</em> and <em>Add to PATH</em> → Finish.</li>
+              <li><strong>Node.js (includes npm):</strong> Download the <strong>LTS</strong> Windows <code>.msi</code> installer from <code>https://nodejs.org</code> → click Next with default options → Finish.</li>
+              <li><strong>Git for Windows:</strong> Download from <code>https://git-scm.com/download/win</code> → install with default options (ensures <code>git</code> works in PowerShell).</li>
+              <li><strong>Close and reopen PowerShell</strong> so Windows picks up the new programs, then type:</li>
+            </ol>
+
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">PowerShell — Verify Installed Tools</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>node -v
+npm -v
+git --version
+code --version</code></pre></div>
+            </div>
+            <p><strong>Expected output:</strong> Version numbers for every command (for example: <code>v22.x.x</code> or <code>v24.x.x</code>, <code>10.x.x</code>, <code>git version 2.x.x</code>, and VS Code version).</p>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity — Ready-to-Copy Prompt</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Check my Windows development environment for RideFlow at E:\RIDEFLOW.
+First inspect Client/package.json and Server/package.json without modifying any files.
+Run read-only version checks for node, npm, and git in PowerShell.
+Do not install or modify any packages or project files.
+Explain what each installed version means in beginner-friendly English, report the exact command outputs observed, and do not invent any results.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Confirm all four commands (<code>node -v</code>, <code>npm -v</code>, <code>git --version</code>, <code>code --version</code>) print version numbers without red error text.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Forgot to restart PowerShell after installing Node/Git:</strong> An already-open terminal keeps old system paths and says <code>'node' is not recognized</code>.</li>
+              <li><strong>Installing "Current" instead of "LTS" Node.js:</strong> Stick to LTS (Long Term Support) for stable library compatibility.</li>
+            </ul>
+          </div>
+
+          <h3>Module 1 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-1" data-task="m1-1" /><div><span class="task-title">I can open PowerShell and VS Code's integrated terminal</span><span class="task-sub">Tested pressing <code>Ctrl + ~</code> in VS Code.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-1" data-task="m1-2" /><div><span class="task-title">Verified Node.js &amp; npm (<code>node -v</code>, <code>npm -v</code>)</span><span class="task-sub">Both print version numbers cleanly.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-1" data-task="m1-3" /><div><span class="task-title">Verified Git (<code>git --version</code>)</span><span class="task-sub">Prints <code>git version ...</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-1" data-task="m1-4" /><div><span class="task-title">I know what <code>.jsx</code>, <code>.js</code>, <code>.json</code>, and <code>.env</code> files are for</span><span class="task-sub">Reviewed the expandable terms above.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 2 -->
+        <section id="module-2" class="module-section" data-title="Module 2 — Understanding the RideFlow Folder Structure">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 2 • Files &amp; Folders</span>
+              <span class="badge badge-todo" data-module-badge="module-2">Not Started</span>
+            </div>
+            <h1>Understanding the RideFlow Folder Structure</h1>
+            <p class="module-lead">Click any file or folder in the interactive explorer below to learn why it exists inside <code>E:\RIDEFLOW</code>.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-2"></div></div>
+              <span class="module-progress-label" data-module-text="module-2">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Why Client and Server Are Separate</span>
+            <p>
+              Inside <code>E:\RIDEFLOW</code>, <code>Client/</code> and <code>Server/</code> are two independent Node projects with their own <code>package.json</code> files. Why? Because <strong>Client</strong> runs inside the user's browser (public), while <strong>Server</strong> runs privately on a server (holding database passwords and JWT signing secrets). Keeping them separate prevents frontend bundlers from ever leaking server code or secrets!
+            </p>
+          </div>
+
+          <h2>Interactive Folder Explorer (Click Any Item)</h2>
+          <div class="explorer-grid">
+            <div class="tree-panel" id="folderTree">
+              <button type="button" class="tree-btn active" data-node="root">E:\RIDEFLOW\</button>
+              <button type="button" class="tree-btn" data-node="gitignore">├── .gitignore</button>
+              <button type="button" class="tree-btn" data-node="docs">├── docs\ (ARCHITECTURE.md, learning portal)</button>
+              <button type="button" class="tree-btn" data-node="client">├── Client\ (React + Vite Frontend)</button>
+              <button type="button" class="tree-btn" data-node="client-pkg">│   ├── package.json &amp; node_modules\</button>
+              <button type="button" class="tree-btn" data-node="client-env">│   ├── .env &amp; .env.example</button>
+              <button type="button" class="tree-btn" data-node="client-html">│   ├── index.html</button>
+              <button type="button" class="tree-btn" data-node="client-main">│   ├── src\main.jsx</button>
+              <button type="button" class="tree-btn" data-node="client-app">│   ├── src\App.jsx</button>
+              <button type="button" class="tree-btn" data-node="client-css">│   ├── src\index.css &amp; src\App.css</button>
+              <button type="button" class="tree-btn" data-node="server">└── Server\ (Node + Express Backend)</button>
+              <button type="button" class="tree-btn" data-node="server-pkg">    ├── package.json &amp; node_modules\</button>
+              <button type="button" class="tree-btn" data-node="server-env">    ├── .env &amp; .env.example</button>
+              <button type="button" class="tree-btn" data-node="server-js">    ├── server.js</button>
+              <button type="button" class="tree-btn" data-node="server-mvc">    └── config\, models\, routes\, controllers\, services\, middleware\</button>
+            </div>
+            <div class="tree-detail" id="folderDetail">
+              <h3 id="detailTitle">E:\RIDEFLOW\ (Project Root)</h3>
+              <p id="detailBody">The main folder containing everything for RideFlow: the frontend app (<code>Client/</code>), backend API (<code>Server/</code>), documentation (<code>docs/</code>), and Git ignore rules (<code>.gitignore</code>).</p>
+              <p class="task-sub" id="detailTip">Click any item on the left to inspect its exact role.</p>
+            </div>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — Navigate RideFlow in VS Code</span>
+            <ol>
+              <li>Open VS Code → click <strong>File → Open Folder...</strong> → select <code>E:\RIDEFLOW</code> (always open the root folder, not just <code>Client</code> or <code>Server</code>).</li>
+              <li>Use the left <strong>Explorer</strong> sidebar (<code>Ctrl + Shift + E</code>) to expand <code>Client/src</code> and <code>Server/</code>.</li>
+              <li>Use <strong>Quick Open</strong> (<code>Ctrl + P</code>) and type <code>server.js</code> or <code>App.jsx</code> to jump straight to any file without clicking through folders.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect the folder structure of E:\RIDEFLOW excluding node_modules, dist, and .git.
+Do not modify, create, or delete any files, and do not read or print .env secrets.
+Explain the purpose of each directory in Client/ and Server/ for a first-year student, and report only files you directly observed.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>In PowerShell inside <code>E:\RIDEFLOW</code>, run <code>Get-ChildItem -Depth 1</code> and confirm you see <code>Client</code>, <code>Server</code>, <code>docs</code>, and <code>.gitignore</code>.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Opening only <code>Client/</code> in VS Code:</strong> Makes you miss <code>Server/</code> and root <code>.gitignore</code>.</li>
+              <li><strong>Confusing empty files with folders:</strong> In PowerShell, <code>mkdir foldername</code> creates a directory, whereas creating an empty file named <code>models</code> prevents putting <code>User.js</code> inside it!</li>
+            </ul>
+          </div>
+
+          <h3>Module 2 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-2" data-task="m2-1" /><div><span class="task-title">I opened <code>E:\RIDEFLOW</code> as the root folder in VS Code</span><span class="task-sub">Both <code>Client/</code> and <code>Server/</code> are visible in the Explorer sidebar.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-2" data-task="m2-2" /><div><span class="task-title">I explored every item in the Interactive Folder Explorer</span><span class="task-sub">I know what <code>package.json</code>, <code>node_modules</code>, <code>.env</code>, and <code>.gitignore</code> do.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-2" data-task="m2-3" /><div><span class="task-title">I tested Quick Open (<code>Ctrl + P</code>) in VS Code</span><span class="task-sub">Opened <code>App.jsx</code> and <code>server.js</code> to read them.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 3 -->
+        <section id="module-3" class="module-section" data-title="Module 3 — Understanding the Frontend">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 3 • React + Vite</span>
+              <span class="badge badge-todo" data-module-badge="module-3">Not Started</span>
+            </div>
+            <h1>Understanding the Frontend</h1>
+            <p class="module-lead">How React, Vite, JSX, React Router, AuthContext, and API services turn JavaScript files into RideFlow's screens.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-3"></div></div>
+              <span class="module-progress-label" data-module-text="module-3">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Frontend Building Blocks</span>
+            <details class="term-box" open>
+              <summary>React &amp; Vite</summary>
+              <div class="term-body"><p><strong>React</strong> builds user interfaces out of reusable functions called <strong>components</strong>. <strong>Vite</strong> is the lightning-fast development server and bundler that compiles your <code>.jsx</code> files so Chrome can run them, and reloads your screen instantly when you save a file.</p></div>
+            </details>
+            <details class="term-box">
+              <summary>JSX (Important: NOT Separate HTML Documents!)</summary>
+              <div class="term-body"><p>A <code>.jsx</code> file (like <code>LoginPage.jsx</code>) is <strong>JavaScript code</strong> that lets you write HTML-looking UI tags inside a JavaScript function. RideFlow only has <strong>one</strong> real HTML file (<code>Client/index.html</code>) containing <code>&lt;div id="root"&gt;&lt;/div&gt;</code>. React swaps components inside that single <code>#root</code> div without reloading the whole browser page!</p></div>
+            </details>
+            <details class="term-box">
+              <summary>Components vs. Pages &amp; Plain CSS</summary>
+              <div class="term-body"><p><strong>Components</strong> (<code>Client/src/components/common/Navbar.jsx</code>) are small reusable pieces. <strong>Pages</strong> (<code>RiderDashboardPage.jsx</code>, <code>DriverDashboardPage.jsx</code>) represent full screens for a URL. Styling lives in <code>Client/src/index.css</code> and <code>Client/src/App.css</code> using plain CSS.</p></div>
+            </details>
+            <details class="term-box">
+              <summary>React Router, Context API &amp; API Service</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>React Router (<code>react-router-dom</code>):</strong> Maps URLs like <code>/login</code>, <code>/rider</code>, <code>/driver</code>, <code>/admin</code> inside <code>Client/src/App.jsx</code>.</li>
+                  <li><strong>Context API (<code>Client/src/context/AuthContext.jsx</code>):</strong> Shared app memory holding <code>user</code>, <code>loading</code>, <code>isAuthenticated</code>, <code>login()</code>, <code>register()</code>, <code>logout()</code>, and <code>refreshUser()</code>.</li>
+                  <li><strong>Route Guards:</strong> <code>ProtectedRoute</code> sends logged-out users to <code>/login</code>; <code>RoleRoute</code> stops a <code>rider</code> from opening <code>/admin</code>; <code>PublicOnlyRoute</code> sends logged-in users away from <code>/login</code>.</li>
+                  <li><strong>API Service (<code>Client/src/services/api.js</code>):</strong> Centralizes <code>fetch()</code> calls to <code>VITE_API_URL</code> with <code>credentials: 'include'</code> and attaches <code>X-CSRF-Token</code> from memory.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="diagram">
+            <h3>Frontend Rendering Flow in RideFlow</h3>
+            <div class="flow-row">
+              <div class="flow-step"><strong>Client/index.html</strong><span>Has <code>&lt;div id="root"&gt;</code></span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>src/main.jsx</strong><span>Mounts React + <code>BrowserRouter</code></span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>src/App.jsx</strong><span>Wraps <code>AuthProvider</code> + <code>Routes</code></span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step"><strong>Pages &amp; Services</strong><span>Renders UI &amp; calls <code>apiRequest()</code></span></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — Trace the Frontend Startup</span>
+            <ol>
+              <li>Open <code>Client/index.html</code> — notice line 11 loads <code>/src/main.jsx</code>.</li>
+              <li>Open <code>Client/src/main.jsx</code> — notice it renders <code>&lt;App /&gt;</code> inside <code>&lt;BrowserRouter&gt;</code>.</li>
+              <li>Open <code>Client/src/App.jsx</code> — trace how <code>AuthProvider</code> wraps <code>AppRoutes</code> and how <code>RoleRoute</code> protects <code>/rider</code>, <code>/driver</code>, and <code>/admin</code>.</li>
+              <li>Open <code>Client/src/services/api.js</code> — notice <code>inMemoryCsrfToken</code> is kept in RAM, never <code>localStorage</code>.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect Client/index.html, Client/src/main.jsx, Client/src/App.jsx, Client/src/context/AuthContext.jsx, and Client/src/services/api.js.
+Do not modify any files or install packages.
+Explain in beginner-friendly language how RideFlow restores a user session when the page refreshes, and how it attaches CSRF tokens without storing JWTs in localStorage.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Run <code>npm run lint</code> inside <code>E:\RIDEFLOW\Client</code> to confirm ESLint reports zero errors.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Thinking each <code>.jsx</code> page is a separate HTML file:</strong> Vite serves one <code>index.html</code> and React switches views in JavaScript.</li>
+              <li><strong>Relying only on React <code>RoleRoute</code> for security:</strong> Frontend guards are UX only; real security happens on the Express backend.</li>
+            </ul>
+          </div>
+
+          <h3>Module 3 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-3" data-task="m3-1" /><div><span class="task-title">I read <code>index.html</code> → <code>main.jsx</code> → <code>App.jsx</code></span><span class="task-sub">I understand how React mounts into <code>#root</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-3" data-task="m3-2" /><div><span class="task-title">I understand <code>AuthContext</code> and route guards</span><span class="task-sub"><code>ProtectedRoute</code>, <code>RoleRoute</code>, and <code>PublicOnlyRoute</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-3" data-task="m3-3" /><div><span class="task-title">I inspected <code>Client/src/services/api.js</code></span><span class="task-sub">Saw <code>credentials: 'include'</code> and in-memory <code>X-CSRF-Token</code>.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 4 -->
+        <section id="module-4" class="module-section" data-title="Module 4 — Understanding the Backend">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 4 • Node.js + Express 5</span>
+              <span class="badge badge-todo" data-module-badge="module-4">Not Started</span>
+            </div>
+            <h1>Understanding the Backend</h1>
+            <p class="module-lead">Learn REST APIs, routes, middleware, controllers, services, and Mongoose models by tracing a real RideFlow request.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-4"></div></div>
+              <span class="module-progress-label" data-module-text="module-4">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Backend Terms Made Simple</span>
+            <details class="term-box" open>
+              <summary>REST API &amp; HTTP Methods (<code>GET</code>, <code>POST</code>, <code>PATCH</code>)</summary>
+              <div class="term-body"><p>An <strong>API</strong> is a menu of URLs your backend offers. <code>GET</code> reads data (like <code>GET /api/rides/my</code>), <code>POST</code> creates/submits data (like <code>POST /api/rides</code>), and <code>PATCH</code> updates part of an existing record (like <code>PATCH /api/rides/:id/accept</code>).</p></div>
+            </details>
+            <details class="term-box">
+              <summary>Middleware (Security Checkpoints)</summary>
+              <div class="term-body"><p>Functions that run <em>before</em> your controller: <code>protect</code> checks your login cookie, <code>authorize('rider')</code> checks your role, <code>csrfProtect</code> checks your CSRF token, and <code>validate(schema)</code> uses Zod to reject malformed inputs.</p></div>
+            </details>
+            <details class="term-box">
+              <summary>Routes → Controllers → Services → Models</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>Routes (<code>Server/routes/</code>):</strong> Map URLs to middleware and controllers.</li>
+                  <li><strong>Controllers (<code>Server/controllers/</code>):</strong> Unpack <code>req.body</code> / <code>req.user</code>, call a service, send JSON response.</li>
+                  <li><strong>Services (<code>Server/services/</code>):</strong> Hold business rules (Haversine fare formula, atomic ride updates, transactions).</li>
+                  <li><strong>Models (<code>Server/models/</code>):</strong> Mongoose schemas enforcing field rules in MongoDB.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term-box">
+              <summary>Centralized Error Handling (<code>Server/middleware/errorMiddleware.js</code>)</summary>
+              <div class="term-body"><p>Catches errors (<code>AppError</code>, MongoDB duplicate key <code>11000</code> → <code>409</code>, Zod/Mongoose validation → <code>400</code>) and returns clean JSON without exposing stack traces in production.</p></div>
+            </details>
+          </div>
+
+          <h2>Real Request Walkthrough: Rider Clicks "Get Fare Estimate"</h2>
+          <div class="diagram">
+            <div class="flow-col">
+              <div class="flow-step wide"><div><strong>1. Rider clicks "Get Fare Estimate"</strong><span><code>RiderDashboardPage.jsx</code> validates numeric coordinates</span></div><span class="badge badge-done">React</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step wide"><div><strong>2. API Service sends HTTP POST</strong><span><code>rideService.js</code> → <code>apiRequest('/rides/estimate')</code> with cookie + <code>X-CSRF-Token</code></span></div><span class="badge badge-auto">Fetch</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step wide"><div><strong>3. Express Router matches URL</strong><span><code>Server/server.js</code> forwards <code>/api/rides</code> → <code>rideRoutes.js</code></span></div><span class="badge badge-auto">Route</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step wide"><div><strong>4. Middleware Pipeline Checks Request</strong><span><code>protect</code> → <code>authorize('rider')</code> → <code>csrfProtect</code> → <code>validate(rideEstimateSchema)</code></span></div><span class="badge badge-progress">Security</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step wide"><div><strong>5. Controller calls Service</strong><span><code>rideController.estimateFare</code> → <code>rideService.estimateRideFare</code> → <code>fareService.calculateRideFare</code></span></div><span class="badge badge-done">Logic</span></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step wide"><div><strong>6. JSON Response returns to React</strong><span><code>200 OK</code> with <code>distanceKm</code>, <code>estimatedFare</code>, <code>currency: 'INR'</code> → UI renders quote</span></div><span class="badge badge-done">JSON</span></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — Trace the Backend Files</span>
+            <ol>
+              <li>Open <code>Server/server.js</code> and locate lines 31–35 where <code>/api/health</code>, <code>/api/auth</code>, <code>/api/rides</code>, <code>/api/driver</code>, and <code>/api/admin</code> are mounted.</li>
+              <li>Open <code>Server/routes/rideRoutes.js</code> and trace the middleware chain on <code>POST /estimate</code>.</li>
+              <li>Open <code>Server/services/fareService.js</code> to see the Haversine distance formula and <code>FARE_RATES</code> usage.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect Server/server.js, Server/routes/rideRoutes.js, Server/controllers/rideController.js, Server/services/rideService.js, and Server/services/fareService.js.
+Do not modify any files or install packages.
+Walk me through how POST /api/rides prevents a malicious user from faking a ₹1 fare or submitting another user's riderId.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Confirm you can name the 4 middleware checks protecting <code>POST /api/rides</code> before <code>rideController.createRide</code> runs.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Mounting <code>errorHandler</code> before routes in <code>server.js</code>:</strong> Error middleware must always be registered <em>after</em> all API routes.</li>
+              <li><strong>Trusting client-calculated prices:</strong> Always compute fares on the server (<code>fareService.js</code>).</li>
+            </ul>
+          </div>
+
+          <h3>Module 4 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-4" data-task="m4-1" /><div><span class="task-title">I understand Routes → Middleware → Controllers → Services → Models</span><span class="task-sub">Read the walkthrough above.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-4" data-task="m4-2" /><div><span class="task-title">I inspected <code>Server/routes/rideRoutes.js</code> and <code>Server/services/fareService.js</code></span><span class="task-sub">Saw how Haversine distance &amp; INR rates are computed.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-4" data-task="m4-3" /><div><span class="task-title">I understand HTTP status codes (200, 201, 400, 401, 403, 404, 409, 500)</span><span class="task-sub">Reviewed how <code>errorMiddleware.js</code> formats errors.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 5 -->
+        <section id="module-5" class="module-section" data-title="Module 5 — Setting Up MongoDB Atlas">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 5 • Cloud Database</span>
+              <span class="badge badge-todo" data-module-badge="module-5">Not Started</span>
+            </div>
+            <h1>Setting Up MongoDB Atlas</h1>
+            <p class="module-lead">Everything a beginner needs to understand MongoDB Atlas, create a cluster, configure <code>Server/.env</code> safely, and inspect live collections.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-5"></div></div>
+              <span class="module-progress-label" data-module-text="module-5">0 / 4 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — 7 Terms Beginners Confuse</span>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Term</th><th>Plain-English Meaning</th><th>RideFlow Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>MongoDB Atlas Account</strong></td><td>Your cloud login on <code>cloud.mongodb.com</code></td><td>Your personal dashboard to create clusters</td></tr>
+                  <tr><td><strong>Database Cluster</strong></td><td>The cloud server(s) running MongoDB</td><td>Free M0 shared cluster (e.g. <code>my-cluster</code>)</td></tr>
+                  <tr><td><strong>Database</strong></td><td>A named container inside your cluster</td><td><code>rideflow</code> (named in your URI before <code>?</code>)</td></tr>
+                  <tr><td><strong>Collection</strong></td><td>A group of related records (like a table)</td><td><code>users</code>, <code>driverprofiles</code>, <code>vehicles</code>, <code>rides</code></td></tr>
+                  <tr><td><strong>Document</strong></td><td>One JSON-like record inside a collection</td><td>One specific Rider's account or one booked Ride</td></tr>
+                  <tr><td><strong>Database User</strong></td><td>Username/password that lets <em>Express</em> connect to Atlas</td><td>Used inside <code>MONGO_URI</code> in <code>Server/.env</code></td></tr>
+                  <tr><td><strong>RideFlow App User</strong></td><td>A person who signs up on RideFlow's website</td><td>Stored inside the <code>users</code> collection with <code>role: 'rider'</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — 14-Step MongoDB Atlas Setup</span>
+            <div class="eight-q">
+              <div class="q-item"><strong>1. What are we doing?</strong>Creating a cloud MongoDB database and connecting <code>Server/</code> to it.</div>
+              <div class="q-item"><strong>2. Why are we doing it?</strong>So RideFlow saves users, driver applications, and rides permanently.</div>
+              <div class="q-item"><strong>3. Website Needed</strong><code>https://www.mongodb.com/cloud/atlas</code></div>
+              <div class="q-item"><strong>4. Where to configure?</strong>MongoDB Atlas website + <code>E:\RIDEFLOW\Server\.env</code></div>
+            </div>
+
+            <ol>
+              <li>Create a free account on <code>https://www.mongodb.com/cloud/atlas</code>.</li>
+              <li>Click <strong>+ Create</strong> → choose the free <strong>M0</strong> cluster → click Create Deployment.</li>
+              <li>Under <strong>Security → Database Access</strong>, create a Database User with a simple alphanumeric password (avoid <code>@</code>, <code>:</code>, <code>#</code>, <code>/</code>) and role <em>Read and write to any database</em>.</li>
+              <li>Under <strong>Security → Network Access</strong>, click <strong>Add IP Address</strong> → choose <strong>Add Current IP Address</strong> (or <code>0.0.0.0/0</code> temporarily for dev).</li>
+              <li>Go to <strong>Database → Connect → Drivers → Node.js</strong> and copy the <code>mongodb+srv://...</code> string.</li>
+              <li>Understand the URI parts: <code>mongodb+srv://DB_USER:DB_PASS@YOUR_CLUSTER.mongodb.net/rideflow?retryWrites=true&amp;w=majority</code> (never keep <code>&lt;</code> or <code>&gt;</code> brackets!).</li>
+              <li>Look at <code>Server/.env.example</code> (a safe template with placeholders only — safe for Git).</li>
+              <li>Create or open <code>E:\RIDEFLOW\Server\.env</code> (private — ignored by <code>.gitignore</code>) and enter placeholders replaced with your real local values:</li>
+            </ol>
+
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Server/.env (Template Structure — Replace Placeholders Locally)</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>PORT=5000
+NODE_ENV=development
+MONGO_URI=mongodb+srv://&lt;db_username&gt;:&lt;db_password&gt;@&lt;cluster&gt;.mongodb.net/rideflow?retryWrites=true&amp;w=majority
+CLIENT_URL=http://localhost:5173
+JWT_SECRET=replace_with_a_long_random_secret</code></pre></div>
+            </div>
+
+            <ol start="9">
+              <li>Start the backend in PowerShell (<code>cd E:\RIDEFLOW\Server</code> → <code>npm run dev</code>).</li>
+              <li>Verify you see <code>MongoDB connected: ...</code> and <code>RideFlow server running in development mode on port 5000</code>.</li>
+              <li>Visit <code>http://localhost:5000/api/health</code> in Chrome and check <code>"database": "connected"</code>.</li>
+              <li>In MongoDB Atlas → click <strong>Browse Collections</strong> to inspect <code>users</code>, <code>driverprofiles</code>, <code>vehicles</code>, and <code>rides</code> documents.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect Server/config/db.js and Server/server.js without modifying any files or printing Server/.env values.
+Start the backend with npm run dev, test http://localhost:5000/api/health, and stop the temporary server afterward.
+Report whether MongoDB connected and never expose my MONGO_URI, password, or JWT_SECRET.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Opening <code>http://localhost:5000/api/health</code> returns <code>{"success":true,"database":"connected",...}</code>.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Leaving <code>&lt;</code> and <code>&gt;</code> brackets around the password:</strong> Causes <code>bad auth : authentication failed</code> or <code>cannot have port number</code>.</li>
+              <li><strong>Switching Wi-Fi/hotspot without updating Atlas IP Access:</strong> Causes server selection timeout.</li>
+              <li><strong>Putting a real <code>JWT_SECRET</code> inside <code>Server/.env.example</code>:</strong> Always keep secrets only in <code>Server/.env</code>, never in <code>.env.example</code>!</li>
+            </ul>
+          </div>
+
+          <h3>Module 5 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-5" data-task="m5-1" /><div><span class="task-title">I understand Atlas Account vs. Cluster vs. Database vs. Collection vs. Document</span><span class="task-sub">Also know Database User vs. RideFlow App User.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-5" data-task="m5-2" /><div><span class="task-title">I configured my Atlas Database User &amp; Network Access IP allowlist</span><span class="task-sub">User has read/write permissions.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-5" data-task="m5-3" /><div><span class="task-title">I configured <code>Server/.env</code> safely with no <code>&lt; &gt;</code> brackets</span><span class="task-sub">Both <code>MONGO_URI</code> and <code>JWT_SECRET</code> are set locally in <code>Server/.env</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-5" data-task="m5-4" /><div><span class="task-title">Verified <code>/api/health</code> reports <code>database: "connected"</code></span><span class="task-sub">Backend connects cleanly to Atlas.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 6 -->
+        <section id="module-6" class="module-section" data-title="Module 6 — Running RideFlow Locally">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 6 • Two-Terminal Workflow</span>
+              <span class="badge badge-todo" data-module-badge="module-6">Not Started</span>
+            </div>
+            <h1>Running RideFlow Locally</h1>
+            <p class="module-lead">Step-by-step guide to starting both the Express backend (port 5000) and the React + Vite frontend (port 5173) on your laptop.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-6"></div></div>
+              <span class="module-progress-label" data-module-text="module-6">0 / 4 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Why Two Terminals?</span>
+            <p>
+              When you run <code>npm run dev</code> in <code>Server/</code>, <code>nodemon</code> stays running continuously to wait for API requests on port <code>5000</code>. Because that terminal is busy running the backend server, you open a <strong>second terminal</strong> for <code>Client/</code> so Vite can run continuously on port <code>5173</code> at the same time.
+            </p>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — 14 Steps to Start RideFlow</span>
+            <ol>
+              <li>Open VS Code and open folder <code>E:\RIDEFLOW</code>.</li>
+              <li>Open Terminal 1 in VS Code (<code>Ctrl + ~</code>).</li>
+              <li>Navigate to the backend folder: <code>cd E:\RIDEFLOW\Server</code>.</li>
+              <li>Install backend packages if <code>Server/node_modules</code> is missing: <code>npm install</code>.</li>
+              <li>Ensure <code>Server/.env</code> has <code>PORT=5000</code>, <code>NODE_ENV=development</code>, valid <code>MONGO_URI</code>, <code>CLIENT_URL=http://localhost:5173</code>, and <code>JWT_SECRET</code>.</li>
+              <li>Start the backend using its <code>package.json</code> script:</li>
+            </ol>
+
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Terminal 1 — Start Backend (Port 5000)</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>cd E:\RIDEFLOW\Server
+npm run dev</code></pre></div>
+            </div>
+
+            <ol start="7">
+              <li><strong>Expected Terminal 1 output:</strong>
+                <ul>
+                  <li><code>[nodemon] starting `node server.js`</code></li>
+                  <li><code>MongoDB connected: ac-...mongodb.net</code></li>
+                  <li><code>RideFlow server running in development mode on port 5000</code></li>
+                </ul>
+              </li>
+              <li>Click the <strong>+</strong> button in the VS Code terminal panel to open <strong>Terminal 2</strong>.</li>
+              <li>Navigate to the frontend folder: <code>cd E:\RIDEFLOW\Client</code>.</li>
+              <li>Install frontend packages if <code>Client/node_modules</code> is missing: <code>npm install</code> (also verify <code>Client/.env</code> has <code>VITE_API_URL=http://localhost:5000/api</code>).</li>
+              <li>Start the frontend using its <code>package.json</code> script:</li>
+            </ol>
+
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Terminal 2 — Start Frontend (Port 5173)</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>cd E:\RIDEFLOW\Client
+npm run dev</code></pre></div>
+            </div>
+
+            <ol start="12">
+              <li>Open Google Chrome and visit <code>http://localhost:5173</code>.</li>
+              <li>Verify the Home page displays <strong>RideFlow API is running</strong> and <code>Server Status: OK</code>.</li>
+              <li>Verify <code>Database: connected</code> appears in green on the page.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect Client/package.json, Client/.env.example, Server/package.json, and Server/server.js without modifying any files or exposing secrets.
+Verify whether Client/.env points to the same port as Server/server.js and explain what each terminal output line means when starting both servers.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Both terminals remain running cleanly without red crash messages, and <code>http://localhost:5173</code> shows <code>Database: connected</code>.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Running <code>npm run dev</code> from <code>E:\RIDEFLOW</code> root:</strong> There is no root <code>package.json</code>! Always <code>cd</code> into <code>Server</code> or <code>Client</code> first.</li>
+              <li><strong>Closing Terminal 1:</strong> Stopping the backend makes Chrome show <code>Failed to fetch</code>.</li>
+            </ul>
+          </div>
+
+          <h3>Module 6 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-6" data-task="m6-1" /><div><span class="task-title">Started Backend in Terminal 1 (<code>npm run dev</code> in <code>Server/</code>)</span><span class="task-sub">Saw <code>MongoDB connected</code> and port <code>5000</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-6" data-task="m6-2" /><div><span class="task-title">Started Frontend in Terminal 2 (<code>npm run dev</code> in <code>Client/</code>)</span><span class="task-sub">Vite printed <code>http://localhost:5173</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-6" data-task="m6-3" /><div><span class="task-title">Verified Frontend → Backend → Atlas in Chrome</span><span class="task-sub"><code>http://localhost:5173</code> showed <code>Server Status: OK</code> and <code>Database: connected</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-6" data-task="m6-4" /><div><span class="task-title">I know how to stop a server safely with <code>Ctrl + C</code></span><span class="task-sub">Stops port <code>5000</code> or <code>5173</code> cleanly.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 7 -->
+        <section id="module-7" class="module-section" data-title="Module 7 — Understanding Git and GitHub">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 7 • Version Control &amp; Secret Safety</span>
+              <span class="badge badge-todo" data-module-badge="module-7">Not Started</span>
+            </div>
+            <h1>Understanding Git and GitHub</h1>
+            <p class="module-lead">Learn version control from scratch, understand Git vs. GitHub, save snapshots safely, and protect your <code>.env</code> secrets.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-7"></div></div>
+              <span class="module-progress-label" data-module-text="module-7">0 / 4 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Every Git Term Explained Simply</span>
+            <details class="term-box" open>
+              <summary>Version Control, Git vs. GitHub, and Repository</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>Version Control:</strong> Like "Save Slots" in a video game — lets you inspect past versions or undo broken changes.</li>
+                  <li><strong>Git:</strong> The tool installed on <em>your laptop</em> that records snapshots of your folder inside a hidden <code>.git/</code> folder. Works offline!</li>
+                  <li><strong>GitHub:</strong> A website (<code>github.com</code>) that stores your Git snapshots online so you can back them up and share with teammates.</li>
+                  <li><strong>Repository (Repo):</strong> A project folder tracked by Git (RideFlow has <code>E:\RIDEFLOW\.git</code>).</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term-box">
+              <summary>Staging, Commit, Branch, <code>main</code>, Push, Pull, Clone, Merge</summary>
+              <div class="term-body">
+                <ul>
+                  <li><strong>Staging (<code>git add</code>):</strong> Putting selected changed files into a "packing box" before sealing the save snapshot.</li>
+                  <li><strong>Commit (<code>git commit</code>):</strong> Sealing that snapshot with a clear message (RideFlow has commits like <code>2f83a7e</code>, <code>c375d2f</code>).</li>
+                  <li><strong>Branch &amp; <code>main</code>:</strong> A parallel timeline for new features; <code>main</code> is the primary branch.</li>
+                  <li><strong>Push / Pull / Clone:</strong> <code>push</code> uploads local commits to GitHub; <code>pull</code> downloads updates from GitHub; <code>clone</code> downloads a repo onto a new computer.</li>
+                  <li><strong>Merge:</strong> Combining changes from one branch into another (if two edits touch the same lines, Git asks you to resolve a <em>merge conflict</em>).</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term-box">
+              <summary><code>.gitignore</code> &amp; Critical Security Lesson</summary>
+              <div class="term-body">
+                <p><code>E:\RIDEFLOW\.gitignore</code> tells Git which files to <strong>never</strong> track: <code>node_modules/</code>, <code>dist/</code>, <code>.env</code>, and <code>.env.*</code> (while allowing <code>!.env.example</code>).</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="callout callout-danger">
+            <strong>CRITICAL SECURITY RULE:</strong> Never push <code>Server/.env</code>, MongoDB passwords, <code>JWT_SECRET</code>, or private keys to GitHub! Once pushed, bots scan public GitHub repos within seconds. Always check <code>git status</code> and <code>git check-ignore</code> BEFORE staging or committing—never run <code>git add .</code> blindly without verifying what will be staged!
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — 15-Step Git &amp; GitHub Tutorial (PowerShell)</span>
+            <ol>
+              <li><strong>Check Git is installed:</strong> <code>git --version</code>.</li>
+              <li><strong>Configure your identity (one-time per computer):</strong>
+                <div class="code-block"><div class="code-head"><span class="code-title">PowerShell — Set Git Name &amp; Email</span><button type="button" class="copy-btn">Copy</button></div><div class="code-body"><pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre></div></div>
+              </li>
+              <li><strong>Initialize a repo (for new projects; RideFlow already has <code>.git</code>!):</strong> <code>git init</code> creates the hidden <code>.git/</code> folder that stores commit history.</li>
+              <li><strong>Inspect what files are modified or untracked:</strong> <code>cd E:\RIDEFLOW</code> → <code>git status</code>.</li>
+              <li><strong>Verify secrets are ignored BEFORE staging:</strong>
+                <div class="code-block"><div class="code-head"><span class="code-title">PowerShell — Verify .env Is Ignored</span><button type="button" class="copy-btn">Copy</button></div><div class="code-body"><pre><code>git check-ignore -v Server/.env Client/.env</code></pre></div></div>
+                Expected: Shows <code>.gitignore:5:.env Server/.env</code>. Also check <code>Server/.env.example</code> contains placeholders only!
+              </li>
+              <li><strong>Stage specific files safely (or verify <code>git status</code> first):</strong> <code>git add docs/rideflow-learning-portal</code> (or after reviewing <code>git status</code> carefully, <code>git add &lt;file&gt;</code>).</li>
+              <li><strong>Create a commit snapshot:</strong> <code>git commit -m "Describe what changed"</code>.</li>
+              <li><strong>Inspect commit history:</strong> <code>git log --oneline -n 10</code>.</li>
+              <li><strong>Create a GitHub account</strong> at <code>https://github.com</code> and click <strong>New Repository</strong> (keep it Private or Public; do NOT initialize with a second README if pushing an existing repo).</li>
+              <li><strong>Connect your local repo to GitHub &amp; Push:</strong>
+                <div class="code-block"><div class="code-head"><span class="code-title">PowerShell — Link &amp; Push to GitHub</span><button type="button" class="copy-btn">Copy</button></div><div class="code-body"><pre><code>git remote add origin https://github.com/&lt;your-username&gt;/rideflow.git
+git branch -M main
+git push -u origin main</code></pre></div></div>
+              </li>
+              <li><strong>Clone on another computer:</strong> <code>git clone https://github.com/&lt;your-username&gt;/rideflow.git</code> (then create local <code>.env</code> and run <code>npm install</code> in <code>Server</code> and <code>Client</code>).</li>
+              <li><strong>Pull teammates' updates:</strong> <code>git pull origin main</code>.</li>
+              <li><strong>Resolving a merge conflict:</strong> If Git shows <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> ... <code>=======</code> ... <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, open the file in VS Code, keep the right code, delete the conflict markers, save, then run <code>git add &lt;file&gt;</code> and <code>git commit</code>.</li>
+            </ol>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Run read-only checks in E:\RIDEFLOW: git status, git log --oneline -n 5, and git check-ignore -v Server/.env Client/.env.
+Also inspect Server/.env.example and Client/.env.example to verify no real secrets are present.
+Do not modify any files, do not stage or commit anything, and do not push to GitHub.
+Report what you observed and warn me if any sensitive file is not ignored.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p><code>git check-ignore -v Server/.env Client/.env</code> matches <code>.gitignore</code>, and <code>Server/.env</code> never appears in <code>git status</code>.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Running <code>git add .</code> without checking <code>git status</code>:</strong> Can accidentally stage a real secret placed in <code>.env.example</code> or an unignored backup file.</li>
+              <li><strong>Trying to push <code>node_modules/</code>:</strong> Thousands of tiny files that belong in <code>.gitignore</code>.</li>
+            </ul>
+          </div>
+
+          <h3>Module 7 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-7" data-task="m7-1" /><div><span class="task-title">I understand Git (local tool) vs. GitHub (cloud website)</span><span class="task-sub">And what commit, branch, staging, push, pull, clone mean.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-7" data-task="m7-2" /><div><span class="task-title">Verified <code>git check-ignore -v Server/.env Client/.env</code></span><span class="task-sub">Confirmed secrets are excluded by <code>.gitignore</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-7" data-task="m7-3" /><div><span class="task-title">Inspected <code>git log --oneline</code> in <code>E:\RIDEFLOW</code></span><span class="task-sub">Saw commits <code>2f83a7e</code> through <code>c375d2f</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-7" data-task="m7-4" /><div><span class="task-title">I know how to resolve a basic Git merge conflict</span><span class="task-sub">Remove markers, keep desired code, re-stage and commit.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 8 -->
+        <section id="module-8" class="module-section" data-title="Module 8 — Understanding Existing RideFlow Features">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 8 • Implemented Code Truth</span>
+              <span class="badge badge-todo" data-module-badge="module-8">Not Started</span>
+            </div>
+            <h1>Understanding Existing RideFlow Features</h1>
+            <p class="module-lead">Every feature below exists in your repository right now, with exact files, endpoints, models, and honest verification status.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-8"></div></div>
+              <span class="module-progress-label" data-module-text="module-8">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Feature &amp; Role</th><th>Frontend Page</th><th>Backend Endpoint</th><th>DB Model(s)</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Registration &amp; Login</strong> (Public → Rider; Login → Any Role)</td>
+                  <td><code>RegisterPage.jsx</code>, <code>LoginPage.jsx</code></td>
+                  <td><code>POST /api/auth/register</code>, <code>POST /api/auth/login</code></td>
+                  <td><code>User</code></td>
+                  <td><span class="badge badge-manual">Manually verified</span> <span class="badge badge-auto">Automated tests reported</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Session Verification &amp; Logout</strong> (All Authenticated)</td>
+                  <td><code>AuthContext.jsx</code>, <code>Navbar.jsx</code></td>
+                  <td><code>GET /api/auth/me</code>, <code>POST /api/auth/logout</code></td>
+                  <td><code>User</code></td>
+                  <td><span class="badge badge-manual">Manually verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Role-Based Access</strong> (Rider / Driver / Operator / Admin)</td>
+                  <td><code>ProtectedRoute.jsx</code>, <code>RoleRoute.jsx</code></td>
+                  <td><code>protect</code>, <code>authorize</code></td>
+                  <td><code>User</code></td>
+                  <td><span class="badge badge-manual">Manually verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Rider Fare Estimation</strong> (Rider)</td>
+                  <td><code>RiderDashboardPage.jsx</code></td>
+                  <td><code>POST /api/rides/estimate</code></td>
+                  <td>None (<code>fareService</code>)</td>
+                  <td><span class="badge badge-manual">Manually verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Rider Ride Booking &amp; My Rides</strong> (Rider)</td>
+                  <td><code>RiderDashboardPage.jsx</code></td>
+                  <td><code>POST /api/rides</code>, <code>GET /api/rides/my</code></td>
+                  <td><code>Ride</code></td>
+                  <td><span class="badge badge-manual">Manually verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Driver Application</strong> (Rider → Pending Applicant)</td>
+                  <td><code>DriverApplicationPage.jsx</code></td>
+                  <td><code>POST /api/driver/apply</code>, <code>GET /api/driver/profile</code></td>
+                  <td><code>DriverProfile</code>, <code>Vehicle</code></td>
+                  <td><span class="badge badge-auto">Automated tests reported</span> <span class="badge badge-unverified">Not yet verified</span> (in browser)</td>
+                </tr>
+                <tr>
+                  <td><strong>Admin Driver Approval</strong> (Admin)</td>
+                  <td><code>AdminDashboardPage.jsx</code></td>
+                  <td><code>GET /api/admin/drivers</code>, <code>PATCH /api/admin/drivers/:id/verify</code></td>
+                  <td><code>DriverProfile</code>, <code>User</code></td>
+                  <td><span class="badge badge-auto">Automated tests reported</span> (atomic promotion &amp; rollback verified on Atlas)</td>
+                </tr>
+                <tr>
+                  <td><strong>Driver Availability</strong> (Verified Driver)</td>
+                  <td><code>DriverDashboardPage.jsx</code></td>
+                  <td><code>PATCH /api/driver/availability</code></td>
+                  <td><code>DriverProfile</code>, <code>Vehicle</code></td>
+                  <td><span class="badge badge-implemented">Implemented</span> <span class="badge badge-unverified">Not yet verified</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Driver Ride Acceptance &amp; Status Updates</strong> (Verified Driver)</td>
+                  <td><code>DriverDashboardPage.jsx</code></td>
+                  <td><code>GET /api/rides/available</code>, <code>GET /api/rides/driver/my</code>, <code>PATCH /api/rides/:id/accept</code>, <code>PATCH /api/rides/:id/status</code></td>
+                  <td><code>Ride</code>, <code>Vehicle</code>, <code>DriverProfile</code></td>
+                  <td><span class="badge badge-auto">Automated tests reported</span> (with mocks) • <span class="badge badge-unverified">Not yet verified</span> (in browser)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="term-box" open>
+            <summary>How to Manually Test the Implemented Rider → Driver → Admin Flow</summary>
+            <div class="term-body">
+              <ol>
+                <li><strong>Rider Signup &amp; Booking:</strong> Open <code>/register</code>, create Rider 1, sign in → on <code>/rider</code>, click a sample route preset → click <strong>Get Fare Estimate</strong> (expect INR quote) → click <strong>Confirm Booking</strong> (expect ride in <strong>My Rides</strong> with status <code>requested</code>).</li>
+                <li><strong>Driver Apply &amp; Admin Approval:</strong> Create Rider 2 → go to <code>/driver/apply</code> and submit licence + vehicle (expect <code>pending</code>). Sign in as an Admin (created by setting <code>role: "admin"</code> on a separate test user in MongoDB Atlas), open <code>/admin</code>, click <strong>Approve Driver</strong> (expect Rider 2 promoted to <code>driver</code> and profile <code>verified</code>).</li>
+                <li><strong>Driver Accept &amp; Complete:</strong> Log in as Driver (Rider 2), open <code>/driver</code>, click <strong>Accept Ride</strong> → <strong>Mark Arrived</strong> → <strong>Start Ride</strong> → <strong>Complete Ride</strong>. Refresh Rider 1's <code>/rider</code> page to confirm status shows <code>completed</code> with driver name &amp; vehicle.</li>
+              </ol>
+            </div>
+          </details>
+
+          <div class="callout callout-info">
+            <strong>Planned Features (Not Yet Implemented):</strong> Bus Operator fleet/route/schedule APIs, public bus search, 5-minute seat-hold reservations, and simulated payment settlement endpoints exist as Mongoose models and architecture blueprints in <code>docs/ARCHITECTURE.md</code>, awaiting future phases.
+          </div>
+
+          <h3>Module 8 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-8" data-task="m8-1" /><div><span class="task-title">I understand which features are verified vs. implemented-only</span><span class="task-sub">Checked the status badges in the table above.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-8" data-task="m8-2" /><div><span class="task-title">I know how Rider → Driver → Admin workflows connect</span><span class="task-sub">Application creates <code>pending</code> profile; Admin approval promotes <code>rider → driver</code>.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-8" data-task="m8-3" /><div><span class="task-title">I know Bus Reservations &amp; Payments are planned (models only)</span><span class="task-sub">No bus/payment endpoints exist in <code>Server/routes/</code> yet.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 9 -->
+        <section id="module-9" class="module-section" data-title="Module 9 — How to Test RideFlow">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 9 • Quality &amp; Verification</span>
+              <span class="badge badge-todo" data-module-badge="module-9">Not Started</span>
+            </div>
+            <h1>How to Test RideFlow</h1>
+            <p class="module-lead">Learn how developers test frontend, backend, database, auth, and permissions — and tell app errors apart from DB errors.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-9"></div></div>
+              <span class="module-progress-label" data-module-text="module-9">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Types of Testing &amp; Error Isolation</span>
+            <ul>
+              <li><strong>Frontend Build &amp; Lint Checks:</strong> <code>npm run lint</code> catches React hook/syntax mistakes; <code>npm run build</code> verifies Vite bundles all files cleanly.</li>
+              <li><strong>API Testing:</strong> Calling <code>http://localhost:5000/api/health</code> directly via Chrome or PowerShell (<code>Invoke-RestMethod</code>) isolates the backend from React.</li>
+              <li><strong>Database Verification:</strong> Checking <code>database: "connected"</code> on <code>/api/health</code> and browsing documents in MongoDB Atlas.</li>
+              <li><strong>Auth &amp; Role Permission Testing:</strong> Verifying logged-out requests return <code>401</code> and wrong-role/missing-CSRF requests return <code>403</code>.</li>
+            </ul>
+            <div class="callout callout-info">
+              <strong>App Error vs. Database Error:</strong> If <code>npm run dev</code> crashes at startup with <code>MongoDB connection failed</code>, it is a <strong>Database/Env error</strong>. If <code>/api/health</code> returns <code>database: "connected"</code> but a feature returns <code>400</code>/<code>403</code>/<code>500</code>, it is an <strong>Application/Request error</strong>!
+            </div>
+          </div>
+
+          <div class="learn-block part-diy">
+            <span class="part-label">B. Do It Yourself — Run Core Verification Checks</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">PowerShell — Check Health API &amp; Frontend Lint/Build</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code># 1. With Server running in Terminal 1, probe health:
+Invoke-RestMethod -Uri 'http://localhost:5000/api/health'
+
+# 2. Test frontend ESLint and Vite build:
+cd E:\RIDEFLOW\Client
+npm run lint
+npm run build</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-antigravity">
+            <span class="part-label">C. Ask Antigravity</span>
+            <div class="code-block">
+              <div class="code-head"><span class="code-title">Prompt for Antigravity</span><button type="button" class="copy-btn">Copy</button></div>
+              <div class="code-body"><pre><code>Inspect Client/package.json and Server/package.json without modifying any source code or .env files.
+Run Client npm run lint and npm run build, and test GET http://localhost:5000/api/health cleanly.
+Report the exact observed outputs, clearly separate automated/mocked checks from live MongoDB Atlas checks, and never invent passing tests.</code></pre></div>
+            </div>
+          </div>
+
+          <div class="learn-block part-verify">
+            <span class="part-label">D. Verify Your Work</span>
+            <p>Both <code>npm run lint</code> and <code>npm run build</code> exit with <code>0</code> errors, and <code>/api/health</code> returns <code>status: "OK"</code>.</p>
+          </div>
+
+          <div class="learn-block part-mistakes">
+            <span class="part-label">E. Common Mistakes</span>
+            <ul>
+              <li><strong>Testing React UI when Backend is stopped:</strong> Always verify <code>/api/health</code> first before debugging React forms.</li>
+              <li><strong>Testing Driver approval with only one account:</strong> Remember self-approval is blocked (<code>403</code>) — use two separate accounts!</li>
+            </ul>
+          </div>
+
+          <h3>Module 9 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-9" data-task="m9-1" /><div><span class="task-title">Ran <code>npm run lint</code> and <code>npm run build</code> in <code>Client/</code></span><span class="task-sub">Both succeeded with 0 errors.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-9" data-task="m9-2" /><div><span class="task-title">Tested <code>GET /api/health</code> directly</span><span class="task-sub">Know how to distinguish DB vs. application errors.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-9" data-task="m9-3" /><div><span class="task-title">Tested protected &amp; role-restricted routes</span><span class="task-sub">Verified <code>/rider</code>, <code>/driver</code>, and <code>/admin</code> enforce roles.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 10 -->
+        <section id="module-10" class="module-section" data-title="Module 10 — Deployment Fundamentals">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 10 • Going Live Concepts</span>
+              <span class="badge badge-todo" data-module-badge="module-10">Not Started</span>
+            </div>
+            <h1>Deployment Fundamentals</h1>
+            <p class="module-lead">Learn how localhost becomes a live internet website — and what RideFlow still needs before going to production.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-10"></div></div>
+              <span class="module-progress-label" data-module-text="module-10">0 / 3 completed</span>
+            </div>
+          </div>
+
+          <div class="learn-block part-understand">
+            <span class="part-label">A. Understand — Core Deployment Concepts</span>
+            <ul>
+              <li><strong>Localhost (<code>http://localhost:5173</code>):</strong> Only works on your own laptop while your terminal is open.</li>
+              <li><strong>Hosting &amp; Domain Names:</strong> Renting a 24/7 cloud computer and pointing a readable name (like <code>rideflow.example.com</code>) to it.</li>
+              <li><strong>Frontend Hosting (e.g., Vercel / Netlify):</strong> Runs <code>npm run build</code> inside <code>Client/</code> and serves static HTML/CSS/JS from <code>dist/</code>.</li>
+              <li><strong>Backend Hosting (e.g., Render / Railway):</strong> Runs <code>npm start</code> (<code>node server.js</code>) inside <code>Server/</code> 24/7.</li>
+              <li><strong>Platform Env Vars:</strong> You paste <code>MONGO_URI</code>, <code>JWT_SECRET</code>, <code>CLIENT_URL</code>, and <code>NODE_ENV=production</code> into the host's secret dashboard (never push <code>.env</code>!).</li>
+              <li><strong>HTTPS &amp; CORS:</strong> Production sites require <code>https://</code> so <code>secure: true</code> cookies work, and <code>CLIENT_URL</code> must match your live frontend domain exactly.</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>Current Status:</strong> RideFlow is <strong>NOT deployed</strong> yet and runs locally only.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Already Configured</h3>
+              <ul>
+                <li><code>Client/package.json</code> has <code>"build": "vite build"</code>.</li>
+                <li><code>Server/package.json</code> has <code>"start": "node server.js"</code>.</li>
+                <li><code>Server/utils/jwt.js</code> switches cookies to <code>secure: true</code> when <code>NODE_ENV=production</code>.</li>
+                <li><code>Server/middleware/errorMiddleware.js</code> hides stack traces outside <code>development</code>.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Still Needed Before Production</h3>
+              <ul>
+                <li>Gate <code>dns.setServers(['8.8.8.8', '1.1.1.1'])</code> in <code>Server/config/db.js</code> to non-production.</li>
+                <li>Add <code>helmet</code> security headers and <code>express-rate-limit</code> on <code>/api/auth/*</code>.</li>
+                <li>Prefer hosting frontend &amp; backend on the same parent domain (or proxy <code>/api</code>) so <code>sameSite: 'lax'</code> cookies aren't blocked by strict browsers.</li>
+                <li>Restrict Atlas Network Access to your backend host's outbound IPs (avoid <code>0.0.0.0/0</code> in production) and test full HTTPS login/CSRF flow.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Module 10 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-10" data-task="m10-1" /><div><span class="task-title">I understand localhost vs. cloud hosting and domain names</span><span class="task-sub">And why frontend builds (<code>npm run build</code>) differ from backend servers (<code>npm start</code>).</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-10" data-task="m10-2" /><div><span class="task-title">I know how environment variables are set on hosting dashboards</span><span class="task-sub">Never upload <code>.env</code> files to GitHub.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-10" data-task="m10-3" /><div><span class="task-title">I reviewed what still needs hardening before deploying RideFlow</span><span class="task-sub"><code>helmet</code>, rate limits, production DNS, HTTPS CORS/cookie checks.</span></div></label></li>
+          </ul>
+        </section>
+
+        <!-- MODULE 11 -->
+        <section id="module-11" class="module-section" data-title="Module 11 — Troubleshooting Reference">
+          <div class="module-header">
+            <div class="module-header-top">
+              <span class="module-kicker">Module 11 • Problem Solver</span>
+              <span class="badge badge-todo" data-module-badge="module-11">Not Started</span>
+            </div>
+            <h1>Troubleshooting Reference</h1>
+            <p class="module-lead">Search any error below to learn what it means, why it happens, how to inspect it, how to fix it, and how to verify.</p>
+            <div class="module-progress-bar">
+              <div class="progress-track"><div class="progress-fill" data-module-bar="module-11"></div></div>
+              <span class="module-progress-label" data-module-text="module-11">0 / 2 completed</span>
+            </div>
+          </div>
+
+          <input type="search" class="filter-input" id="troubleSearch" placeholder="Type any error (e.g., node, port, CORS, 401, 403, Atlas, JWT, Git)..." />
+
+          <div id="troubleItems">
+            <details class="term-box trouble-card" data-k="node not recognized command"><summary>1. <code>'node' is not recognized as an internal or external command</code></summary><div class="term-body"><p><strong>Meaning:</strong> Windows cannot find Node.js. <strong>Why:</strong> Node isn't installed or PowerShell wasn't restarted after install. <strong>Inspect:</strong> Close all terminals, open a fresh PowerShell, run <code>node -v</code>. <strong>Fix:</strong> Reinstall Node.js LTS from <code>nodejs.org</code> with PATH enabled. <strong>Verify:</strong> <code>node -v</code> prints <code>v22.x</code> / <code>v24.x</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="npm install failure eperm network"><summary>2. <code>npm install</code> Failures (<code>EPERM</code> / Network Timeout)</summary><div class="term-body"><p><strong>Meaning:</strong> npm couldn't download or write to <code>node_modules</code>. <strong>Why:</strong> Offline internet or a running dev server locking files. <strong>Inspect:</strong> Check internet and stop running terminals (<code>Ctrl + C</code>). <strong>Fix:</strong> Run <code>npm install</code> inside the exact <code>Client</code> or <code>Server</code> folder. <strong>Verify:</strong> Command exits with <code>found 0 vulnerabilities</code> or no errors.</p></div></details>
+            <details class="term-box trouble-card" data-k="port already in use eaddrinuse 5000 5173"><summary>3. Port Already in Use (<code>EADDRINUSE :::5000</code>)</summary><div class="term-body"><p><strong>Meaning:</strong> Another terminal already uses port <code>5000</code> or <code>5173</code>. <strong>Inspect:</strong> Run <code>netstat -ano | Select-String ':5000'</code>. <strong>Fix:</strong> Press <code>Ctrl + C</code> in the old terminal or <code>Stop-Process -Id &lt;PID&gt; -Force</code>. <strong>Verify:</strong> <code>npm run dev</code> starts cleanly.</p></div></details>
+            <details class="term-box trouble-card" data-k="frontend cannot connect backend failed to fetch"><summary>4. Frontend Cannot Connect to Backend (<code>Failed to fetch</code>)</summary><div class="term-body"><p><strong>Meaning:</strong> Chrome reached Vite (<code>5173</code>) but couldn't reach Express (<code>5000</code>). <strong>Inspect:</strong> Check Terminal 1 and test <code>http://localhost:5000/api/health</code>. <strong>Fix:</strong> Start <code>Server</code> with <code>npm run dev</code> and verify <code>Client/.env</code> has <code>VITE_API_URL=http://localhost:5000/api</code>. <strong>Verify:</strong> Refresh <code>localhost:5173</code> and check <code>Server Status: OK</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="backend server not running connection refused"><summary>5. Backend Server Not Running (<code>ERR_CONNECTION_REFUSED</code>)</summary><div class="term-body"><p><strong>Meaning:</strong> Nothing is listening on port <code>5000</code>. <strong>Why:</strong> Backend crashed on DB failure or wasn't started. <strong>Inspect:</strong> Read Terminal 1 for <code>Startup aborted: ...</code>. <strong>Fix:</strong> Resolve the startup error shown in Terminal 1 and restart <code>npm run dev</code>. <strong>Verify:</strong> <code>http://localhost:5000/api/health</code> returns JSON.</p></div></details>
+            <details class="term-box trouble-card" data-k="mongodb connection failure querySrv econnrefused"><summary>6. MongoDB Connection Failure (<code>querySrv ECONNREFUSED</code>)</summary><div class="term-body"><p><strong>Meaning:</strong> Node's DNS resolver couldn't look up Atlas SRV records (often <code>127.0.0.1</code> on Windows). <strong>Inspect:</strong> Check <code>Server/config/db.js</code> line 49. <strong>Fix:</strong> Ensure <code>dns.setServers(['8.8.8.8', '1.1.1.1'])</code> runs before <code>mongoose.connect()</code> in dev and internet is active. <strong>Verify:</strong> Terminal prints <code>MongoDB connected: ...</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="atlas ip access whitelist timeout"><summary>7. Atlas IP Access Errors (Server Selection Timeout)</summary><div class="term-body"><p><strong>Meaning:</strong> MongoDB Atlas firewall blocked your current IP address. <strong>Inspect:</strong> Log in to Atlas → Network Access. <strong>Fix:</strong> Click <em>Add Current IP Address</em> (or <code>0.0.0.0/0</code> for local dev). <strong>Verify:</strong> Restart <code>Server</code> after 30s.</p></div></details>
+            <details class="term-box trouble-card" data-k="invalid mongodb uri bad auth port number brackets"><summary>8. Invalid MongoDB URI / <code>bad auth</code> / <code>cannot have port number</code></summary><div class="term-body"><p><strong>Meaning:</strong> Wrong password or malformed <code>MONGO_URI</code>. <strong>Why:</strong> Leftover <code>&lt; &gt;</code> brackets, unencoded <code>@</code>/<code>:</code> in password, or <code>:27017</code> on <code>mongodb+srv://</code>. <strong>Fix:</strong> Remove <code>&lt; &gt;</code>, use an alphanumeric DB password in Atlas + <code>Server/.env</code>. <strong>Verify:</strong> Restart backend and confirm <code>MongoDB connected</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="missing jwt_secret 500"><summary>9. Missing <code>JWT_SECRET</code> (HTTP <code>500</code>)</summary><div class="term-body"><p><strong>Meaning:</strong> <code>Server/utils/jwt.js</code> cannot sign/verify cookies. <strong>Inspect:</strong> Check <code>Server/.env</code> has a <code>JWT_SECRET=...</code> line (not just <code>.env.example</code>). <strong>Fix:</strong> Add a random hex <code>JWT_SECRET</code> to <code>Server/.env</code> and restart backend. <strong>Verify:</strong> Login returns <code>200</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="cors errors access-control-allow-origin"><summary>10. CORS Errors</summary><div class="term-body"><p><strong>Meaning:</strong> Express blocked a request from an unlisted browser origin. <strong>Inspect:</strong> Compare browser URL port against <code>CLIENT_URL</code> in <code>Server/.env</code>. <strong>Fix:</strong> Set <code>CLIENT_URL=http://localhost:5173</code> (no trailing slash). <strong>Verify:</strong> Network tab shows <code>Access-Control-Allow-Origin</code> matching your URL.</p></div></details>
+            <details class="term-box trouble-card" data-k="401 unauthorized cookie expired"><summary>11. HTTP <code>401 Unauthorized</code></summary><div class="term-body"><p><strong>Meaning:</strong> Missing, expired, or invalid <code>rideflow_token</code> cookie. <strong>Inspect:</strong> Chrome DevTools → Application → Cookies. <strong>Fix:</strong> Sign in again at <code>/login</code>; ensure API calls include <code>credentials: 'include'</code>. <strong>Verify:</strong> <code>GET /api/auth/me</code> returns <code>200</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="403 forbidden csrf role verified driver"><summary>12. HTTP <code>403 Forbidden</code> (CSRF, Role, or Unverified Driver)</summary><div class="term-body"><p><strong>Meaning:</strong> You are logged in, but blocked from this action. <strong>Inspect:</strong> Read the JSON <code>message</code> in DevTools Network tab (missing CSRF header vs. wrong role vs. pending driver vs. self-verification). <strong>Fix:</strong> Ensure <code>X-CSRF-Token</code> is sent and the user has the required role/approval. <strong>Verify:</strong> Retry request and observe <code>200</code>/<code>201</code>.</p></div></details>
+            <details class="term-box trouble-card" data-k="404 not found route"><summary>13. HTTP <code>404 Not Found</code></summary><div class="term-body"><p><strong>Meaning:</strong> Endpoint URL or React path does not exist. <strong>Inspect:</strong> Check typo in URL (e.g. missing <code>/api</code> prefix). <strong>Fix:</strong> Match exact paths in <code>Server/routes/</code> or <code>Client/src/App.jsx</code>. <strong>Verify:</strong> Request reaches the intended handler.</p></div></details>
+            <details class="term-box trouble-card" data-k="git authentication problems credential push"><summary>14. Git Authentication Problems</summary><div class="term-body"><p><strong>Meaning:</strong> GitHub rejected your push/pull credentials. <strong>Why:</strong> GitHub no longer accepts account passwords for HTTPS pushes. <strong>Fix:</strong> Sign in via Git Credential Manager browser popup or Personal Access Token. <strong>Verify:</strong> <code>git ls-remote origin</code> succeeds.</p></div></details>
+            <details class="term-box trouble-card" data-k="git merge conflicts head"><summary>15. Git Merge Conflicts</summary><div class="term-body"><p><strong>Meaning:</strong> Two commits modified the same lines. <strong>Inspect:</strong> Run <code>git status</code> to list conflicted files. <strong>Fix:</strong> Edit file in VS Code to keep the correct code, remove <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers, run <code>git add &lt;file&gt;</code> and <code>git commit</code>. <strong>Verify:</strong> <code>git status</code> is clean.</p></div></details>
+            <details class="term-box trouble-card" data-k="browser errors console cache hard reload"><summary>16. Browser Errors (Stale Cache / Console Exceptions)</summary><div class="term-body"><p><strong>Meaning:</strong> JavaScript runtime error or stale cached UI bundle. <strong>Inspect:</strong> Press <code>F12</code> → Console tab in Chrome. <strong>Fix:</strong> Read the first red error line; hard reload with <code>Ctrl + Shift + R</code>. <strong>Verify:</strong> Console shows zero uncaught exceptions.</p></div></details>
+          </div>
+
+          <h3>Module 11 Checklist</h3>
+          <ul class="task-list">
+            <li><label class="task-item"><input type="checkbox" data-mod="module-11" data-task="m11-1" /><div><span class="task-title">I know how to open Chrome DevTools (<code>F12</code>) → Network &amp; Console</span><span class="task-sub">Can read HTTP status codes (401, 403, 404, 500) and JSON messages.</span></div></label></li>
+            <li><label class="task-item"><input type="checkbox" data-mod="module-11" data-task="m11-2" /><div><span class="task-title">I know how to check Terminal 1 &amp; Terminal 2 before changing code</span><span class="task-sub">Diagnose first, then apply the targeted fix.</span></div></label></li>
+          </ul>
+        </section>
+
+        <div class="pager">
+          <button type="button" class="pager-btn secondary" id="prevLessonBtn">← Previous Lesson</button>
+          <button type="button" class="pager-btn" id="nextLessonBtn">Next Lesson →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
